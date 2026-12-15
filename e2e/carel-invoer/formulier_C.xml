@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FORMULIER>
+  <!-- Gegenereerd door WebformulierenVerwerker_Passthrough.xml, versie 1.1 (22 juli 2026) - bron/beheer: https://github.com/Sudwest-Fryslan/WebformulierenVerwerker -->
+  <FORMULIERID>Aanvraag Leerlingenvervoer</FORMULIERID>
+  <DATUMVERZENDING>2026-12-15T10:00:00.0000000+01:00</DATUMVERZENDING>
+  <ELEMENTEN>
+    <form scenarioID="scLeerlingenVervoerV3" xml:lang="nl-nl">
+      <answers>
+        <globals>
+          <kenmerkaanvraag>SWF-voorbeeld-C-organisatie</kenmerkaanvraag>
+          <schooljaar>2026 - 2027</schooljaar>
+          <stuf>
+            <inp>
+              <bsn>900106505</bsn>
+            </inp>
+          </stuf>
+        </globals>
+        <fleerlingenvervoeraanvraagcheckv2>
+          <leerlingverblijftswf>Ja</leerlingverblijftswf>
+          <dichtstbijzijndetoegankelijkeschool>Ja</dichtstbijzijndetoegankelijkeschool>
+          <welkonderwijsvolgtleerling>Voortgezet Speciaal Onderwijs (VSO)</welkonderwijsvolgtleerling>
+          <welkeschoolkeuze>Aurum College</welkeschoolkeuze>
+          <reisafstandmeerdan6km>Ja</reisafstandmeerdan6km>
+          <leerlingkanzelfstandigreizen>Nee, handicap</leerlingkanzelfstandigreizen>
+          <hoegaatdeleerlingnaarschool>Begeleiden de ouders de leerling met eigen vervoer naar school?</hoegaatdeleerlingnaarschool>
+          <leerlingenvervoeraanvragen>Ja</leerlingenvervoeraanvragen>
+          <schooladres>Aurum</schooladres>
+          <schoolhuisnr>10</schoolhuisnr>
+          <schoolhuisletter />
+          <schoolhuistoevoeg />
+          <schoolpostcode>8934CJ</schoolpostcode>
+          <schoolplaats>Leeuwarden</schoolplaats>
+        </fleerlingenvervoeraanvraagcheckv2>
+        <fleerlingenvervoerv3aanvraag>
+          <welkschooljaar>2026 - 2027</welkschooljaar>
+          <ingangsdatum>1-9-2026</ingangsdatum>
+          <burgerbedrijf>Organisatie</burgerbedrijf>
+        </fleerlingenvervoerv3aanvraag>
+        <fleerlingenvervoerv3gegevensburger>
+          <telefoonnummer />
+          <emailadres>voorbeeld@email.nl</emailadres>
+          <welkeibannummer>Op het IBAN van de bewindvoerder/curator (beheerrekening)</welkeibannummer>
+          <iban>NL65RABO0123456789</iban>
+          <ibannaam>Stichting Voorbeeldzorg</ibannaam>
+          <relatietotleerling>Bewindvoerder</relatietotleerling>
+        </fleerlingenvervoerv3gegevensburger>
+        <fleerlingenvervoerv3gegevensorganisatie>
+          <bedrijfsnaam>Stichting Voorbeeld</bedrijfsnaam>
+          <voornamen>Jan</voornamen>
+          <tussenvoegsel>van der</tussenvoegsel>
+          <achternaam>Berg</achternaam>
+          <telefoonnummer>0512345678</telefoonnummer>
+        </fleerlingenvervoerv3gegevensorganisatie>
+        <fleerlingenvervoerv3gegevensleerling>
+          <bsnleerling>111222333</bsnleerling>
+          <voornamen>Fenna</voornamen>
+          <tussenvoegsel>de</tussenvoegsel>
+          <achternaam>Boer</achternaam>
+          <geslacht>Anders</geslacht>
+          <geboortedatum>20-11-2012</geboortedatum>
+          <postcode>8934CJ</postcode>
+          <nummer>5</nummer>
+          <huisletter />
+          <nummertoevoeging />
+          <straat>Aurum</straat>
+          <woonplaats>Leeuwarden</woonplaats>
+        </fleerlingenvervoerv3gegevensleerling>
+        <fleerlingenvervoerv3eigenbijdrage>
+          <newyear>
+            <hetverzamelinkomen>Nee</hetverzamelinkomen>
+          </newyear>
+          <belastingaangifte />
+        </fleerlingenvervoerv3eigenbijdrage>
+        <fleerlingenvervoerv3vervoer>
+          <typevergoedingvervoer>Eigen vervoer (auto)</typevergoedingvervoer>
+          <bijlagen>vervoersverklaring_school.pdf</bijlagen>
+        </fleerlingenvervoerv3vervoer>
+        <fleerlingenvervoerv3toelichting>
+          <extratoelichting>Voorbeeldbericht C - namens organisatie, eigen vervoer, eigen bijdrage niet van toepassing, relatie tot leerling: Bewindvoerder.</extratoelichting>
+        </fleerlingenvervoerv3toelichting>
+      </answers>
+    </form>
+  </ELEMENTEN>
+</FORMULIER>
