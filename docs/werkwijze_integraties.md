@@ -167,6 +167,11 @@ Integratie én SoapUI draaien op de VDI (`docker compose -f compose.frank.dev.ya
 Vergeet de CAReL-URL in `DeploymentSpecifics.properties` niet om te zetten van de mock naar
 CAReL-acceptatie. Ladybug (in de Frank!Console) laat zien wat er werkelijk de deur uit ging.
 
+Kan CAReL-acceptatie niet bereikt worden vanaf de machine waar de integratie draait, test de mapping dan
+eerst lokaal tegen de stubs. Daarvoor zijn de formulierberichten en het vergelijkscript in
+`e2e/carel-invoer/` (zie de README daar): elk formulierbericht moet hetzelfde bericht opleveren als de
+directe teststap uit trap 1.
+
 ### Trap 3 — SoapUI naar de integratie op SWF-acceptatie
 
 Kan pas ná de releasestraat hieronder, want hiervoor moet de nieuwe versie gedeployed zijn. Dezelfde

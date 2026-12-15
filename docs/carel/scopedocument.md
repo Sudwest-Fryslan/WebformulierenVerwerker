@@ -457,3 +457,26 @@ op basis van een aanname zijn geen bevestiging dat een punt is opgelost.
 dagdeel-checkboxes als het organisatieblok moeten nog door de Atabix-formulierbeheerder bevestigd worden;
 de actieve CAReL-kant bevestiging van de dagdeel-structuur door de CAReL-leverancier (Eljakim) staat ook
 nog open (zie `docs/carel/veldencontract_leerlingenvervoer.md`, sectie "Open punten").
+
+## 11. Integratie volgens contract v1.7 (stap C, 15 december 2026)
+
+De directe testberichten 03a–03e komen goed binnen bij CAReL-acceptatie (bevestigd 14 december 2026).
+Daarmee is stap B afgerond en volgt stap C: de integratie gelijktrekken met het contract (issue #142).
+
+**Aanpassingen in `creeerZaak_Lk01_mapping.xsl`:**
+- De tien velden `vervoer_<dag>_heentijd` / `_terugtijd` gaan niet meer mee (contract v1.7). Wat het
+  formulier over vervoerstijden of Brengen/Ophalen aanlevert, laat de mapping liggen.
+- `aanvrager_relatie_tot_leerling` leest zowel `relatietotleerling` (formulier vanaf september 2026) als
+  `realtietotleerling` (formulier van juli 2026) (#135).
+
+**Getest:** formulierberichten A–E (`e2e/carel-invoer/`) lokaal door de hele integratie, met stubs voor
+OpenZaakBrug en CAReL. Alle vijf leveren veld voor veld hetzelfde zakLk01-bericht op als 03a–03e. Ook de
+echte capture van 8 september 2026 is door de mapping gehaald; de lege velden zijn verklaard in de README
+van `e2e/carel-invoer/`.
+
+**Nog af te stemmen met de formulierbouwer:** de eigen bijdrage (stap ontbreekt in de capture van
+september), het organisatieblok (nog niet als capture gezien) en de spelling van de relatie tot leerling.
+
+**Volgende stappen:** pull request → review en goedkeuring WeAreFrank → release → uitrol naar
+SWF-acceptatie → testen door de integratie naar CAReL-acceptatie (trap 3). Daarna pas stap D: ketentest
+met het echte formulier.
