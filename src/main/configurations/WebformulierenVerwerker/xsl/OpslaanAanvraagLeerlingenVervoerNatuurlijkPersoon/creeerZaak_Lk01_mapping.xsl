@@ -213,7 +213,11 @@
                          bestaat dit blok niet, dus leveren deze velden gewoon leeg op. -->
                     <StUF:extraElement naam="aanvrager_organisatie_naam"><xsl:value-of select="swf:trim(fleerlingenvervoerv3gegevensorganisatie/bedrijfsnaam)"/></StUF:extraElement>
                     <StUF:extraElement naam="aanvrager_naam"><xsl:value-of select="swf:trim(string-join((fleerlingenvervoerv3gegevensorganisatie/voornamen, fleerlingenvervoerv3gegevensorganisatie/tussenvoegsel, fleerlingenvervoerv3gegevensorganisatie/achternaam)[normalize-space(.) != ''], ' '))"/></StUF:extraElement>
-                    <StUF:extraElement naam="aanvrager_relatie_tot_leerling"><xsl:value-of select="swf:trim(fleerlingenvervoerv3gegevensburger/relatietotleerling)"/></StUF:extraElement>
+                    <!-- Relatie tot leerling (#135). Het formulier van 8 sep. 2026 levert
+                         relatietotleerling; eerdere formulierversies spelden het veld als
+                         realtietotleerling. De mapping leest beide, de eerste gevulde wint. Zo blijft het
+                         veld gevuld, welke spelling het formulier ook aanlevert. -->
+                    <StUF:extraElement naam="aanvrager_relatie_tot_leerling"><xsl:value-of select="swf:trim((fleerlingenvervoerv3gegevensburger/relatietotleerling[normalize-space(.) != ''], fleerlingenvervoerv3gegevensburger/realtietotleerling[normalize-space(.) != ''])[1])"/></StUF:extraElement>
                     <!-- IBAN gegevens -->
                     <StUF:extraElement naam="iban_type"><xsl:value-of select="swf:trim(fleerlingenvervoerv3gegevensburger/welkeibannummer)"/></StUF:extraElement>
                     <StUF:extraElement naam="iban_nummer"><xsl:value-of select="swf:trim(fleerlingenvervoerv3gegevensburger/iban)"/></StUF:extraElement>
@@ -249,38 +253,16 @@
                          docs/carel/veldencontract_leerlingenvervoer.md. -->
                     <StUF:extraElement naam="vervoer_type"><xsl:value-of select="swf:trim(fleerlingenvervoerv3vervoer/typevergoedingvervoer)"/></StUF:extraElement>
                     <StUF:extraElement naam="vervoer_upload_vervoersverklaring"><xsl:value-of select="swf:trim(fleerlingenvervoerv3vervoer/bijlagen)"/></StUF:extraElement>
+                    <!-- Haal- en brengtijden (vervoer_<dag>_heentijd/_terugtijd) gaan sinds contract
+                         v1.7 (29 okt. 2026, afgesproken met de leverancier CAReL) niet meer mee in de XML.
+                         Ze staan alleen nog in de PDF van het formulier. Wat het formulier hierover
+                         aanlevert (tijden of Brengen/Ophalen, #131), laat de mapping dus liggen. -->
 
-                    <!-- Dagdeel-structuur: heen-/terugtijdstip per dag (10 velden), per besluit van
-                         3 sep. 2026 na reactie leverancier CAReL (Eljakim) - CAReL verwerkt Ja/Nee-vlaggen niet
-                         betrouwbaar, wél tijden. Vervangt het eerdere Brengen/Ophalen/Geen-voorstel
-                         (15 Ja/Nee-velden), dat nooit aan de formulierbouwer is gevraagd. Het formulier heeft deze
-                         tijdvelden nog niet (groter bouwpunt dan het vorige voorstel) - de bronveldnamen
-                         hieronder zijn een AANNAME van Eduard, nog niet door de formulierbouwer bevestigd. -->
-                    <xsl:apply-templates select="fleerlingenvervoerv3vervoer"/>
-                    
                     <!-- Toelichting -->
                     <StUF:extraElement naam="toelichting"><xsl:value-of select="swf:trim(fleerlingenvervoerv3toelichting/extratoelichting)"/></StUF:extraElement>
                 </StUF:extraElementen>
             </ZKN:object>
         </ZKN:zakLk01>
-    </xsl:template>
-    
-    <!-- Special case: dagdeel vervoer (heen-/terugtijdstip per dag).
-         Brondveldnamen bevestigd met live testcapture van de Atabix-formulierbeheerder (8 sep. 2026,
-         leerlingenvervoer_2026.xml): de tijden staan genest in een <taxi>-container onder
-         fleerlingenvervoerv3vervoer, als <dag>heentijdstip / <dag>terugtijdstip (zonder "vervoer" in de
-         naam). Leeg/ontbrekend veld = geen vervoer nodig in die richting op die dag. Output naar CAReL
-         blijft ongewijzigd conform het veldencontract (vervoer_<dag>_heentijd/_terugtijd). -->
-    <xsl:template match="fleerlingenvervoerv3vervoer">
-        <xsl:variable name="taxi" select="taxi"/>
-        <xsl:for-each select="('maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag')">
-            <xsl:variable name="dag" select="."/>
-            <xsl:variable name="heentijd" select="$taxi/*[local-name() = concat($dag, 'heentijdstip')]"/>
-            <xsl:variable name="terugtijd" select="$taxi/*[local-name() = concat($dag, 'terugtijdstip')]"/>
-
-            <StUF:extraElement naam="{concat('vervoer_', $dag, '_heentijd')}"><xsl:value-of select="swf:trim(normalize-space(string($heentijd[1])))"/></StUF:extraElement>
-            <StUF:extraElement naam="{concat('vervoer_', $dag, '_terugtijd')}"><xsl:value-of select="swf:trim(normalize-space(string($terugtijd[1])))"/></StUF:extraElement>
-        </xsl:for-each>
     </xsl:template>
     
     <!-- Verplichte-veldcontrole: zelfde patroon als normalize-date's foutafhandeling hieronder
