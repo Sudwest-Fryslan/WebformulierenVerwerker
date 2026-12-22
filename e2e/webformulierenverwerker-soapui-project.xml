@@ -17797,6 +17797,590 @@ log.info("Atabix-stylesheetversie OK: ${major}.${minor} (minimaal vereist: ${MIN
         </con:config>
       </con:testStep><con:properties/>
     </con:testCase>
+    <con:testCase id="94481e5f-8821-4332-81bd-3c113ef6d753" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Carel Integratie TestCase (contract 1.7)" searchProperties="true">
+      <con:description>Formulierberichten A-E door de integratie (stap C). Elk scenario hoort hetzelfde zakLk01-bericht op te leveren als de directe teststap 03a-03e in de Carel Endpoint TestCase. Standaard tegen een lokaal draaiende integratie (property Endpoint) met de mocks ZdsVrijeBerichten-Mock (7772) en ZdsOntvangAsynchroon-Mock (7771) in plaats van OpenZaakBrug en CAReL. Zie e2e/carel-invoer/README.md.</con:description>
+      <con:settings/>
+      <con:testStep type="request" name="01-opslaanAanvraagNatuurlijkPersoon-A-basisscenario" id="78521cf4-680c-4d41-9744-aaf3ded08394">
+        <con:settings/>
+        <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+          <con:interface>BasicHttpBinding_IGeneriekeFormulierAfhandeling</con:interface>
+          <con:operation>opslaanAanvraagNatuurlijkPersoon</con:operation>
+          <con:request name="01-opslaanAanvraagNatuurlijkPersoon-A-basisscenario" id="ea18fecc-7c01-4c3d-84c5-17432b36a02d">
+            <con:settings>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+            </con:settings>
+            <con:encoding>UTF-8</con:encoding>
+            <con:endpoint>${#TestCase#Endpoint}services/WebformulierenVerwerker</con:endpoint>
+            <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <tem:opslaanAanvraagNatuurlijkPersoon>
+            <tem:afzenderbsn>900106505</tem:afzenderbsn>
+            <tem:aanvraagtype>leerlingenvervoer</tem:aanvraagtype>
+            <tem:omschrijving>aanvraag leerlingenvervoer</tem:omschrijving>
+            <tem:vertrouwelijkheid>intern</tem:vertrouwelijkheid>
+            <tem:aanvraagpdfname>Aanvraag Leerlingenvervoer.pdf</tem:aanvraagpdfname>
+            <tem:aanvraagpdfdata>JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBv
+Ymo8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PmVuZG9iagozIDAgb2JqPDwvVHlw
+ZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgMjAwIDIwMF0+PmVuZG9iagp0cmFpbGVy
+PDwvUm9vdCAxIDAgUj4+CiUlRU9GCg==</tem:aanvraagpdfdata>
+            <tem:aanvraagxmldata>PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPEZPUk1VTElFUj4KICA8IS0t
+IEdlZ2VuZXJlZXJkIGRvb3IgV2ViZm9ybXVsaWVyZW5WZXJ3ZXJrZXJfUGFzc3Rocm91Z2gueG1s
+LCB2ZXJzaWUgMS4xICgyMiBqdWxpIDIwMjYpIC0gYnJvbi9iZWhlZXI6IGh0dHBzOi8vZ2l0aHVi
+LmNvbS9TdWR3ZXN0LUZyeXNsYW4vV2ViZm9ybXVsaWVyZW5WZXJ3ZXJrZXIgLS0+CiAgPEZPUk1V
+TElFUklEPkFhbnZyYWFnIExlZXJsaW5nZW52ZXJ2b2VyPC9GT1JNVUxJRVJJRD4KICA8REFUVU1W
+RVJaRU5ESU5HPjIwMjYtMTItMTVUMTA6MDA6MDAuMDAwMDAwMCswMTowMDwvREFUVU1WRVJaRU5E
+SU5HPgogIDxFTEVNRU5URU4+CiAgICA8Zm9ybSBzY2VuYXJpb0lEPSJzY0xlZXJsaW5nZW5WZXJ2
+b2VyVjMiIHhtbDpsYW5nPSJubC1ubCI+CiAgICAgIDxhbnN3ZXJzPgogICAgICAgIDxnbG9iYWxz
+PgogICAgICAgICAgPGtlbm1lcmthYW52cmFhZz5TV0Ytdm9vcmJlZWxkLUEtYmFzaXNzY2VuYXJp
+bzwva2VubWVya2FhbnZyYWFnPgogICAgICAgICAgPHNjaG9vbGphYXI+MjAyNiAtIDIwMjc8L3Nj
+aG9vbGphYXI+CiAgICAgICAgICA8c3R1Zj4KICAgICAgICAgICAgPGlucD4KICAgICAgICAgICAg
+ICA8YnNuPjkwMDEwNjUwNTwvYnNuPgogICAgICAgICAgICA8L2lucD4KICAgICAgICAgIDwvc3R1
+Zj4KICAgICAgICA8L2dsb2JhbHM+CiAgICAgICAgPGZsZWVybGluZ2VudmVydm9lcmFhbnZyYWFn
+Y2hlY2t2Mj4KICAgICAgICAgIDxsZWVybGluZ3ZlcmJsaWpmdHN3Zj5KYTwvbGVlcmxpbmd2ZXJi
+bGlqZnRzd2Y+CiAgICAgICAgICA8ZGljaHRzdGJpanppam5kZXRvZWdhbmtlbGlqa2VzY2hvb2w+
+SmE8L2RpY2h0c3RiaWp6aWpuZGV0b2VnYW5rZWxpamtlc2Nob29sPgogICAgICAgICAgPHdlbGtv
+bmRlcndpanN2b2xndGxlZXJsaW5nPlJlZ3VsaWVyIEJhc2lzIE9uZGVyd2lqczwvd2Vsa29uZGVy
+d2lqc3ZvbGd0bGVlcmxpbmc+CiAgICAgICAgICA8d2Vsa2VzY2hvb2xrZXV6ZT5Tw7pkd2VzdGVy
+PC93ZWxrZXNjaG9vbGtldXplPgogICAgICAgICAgPHJlaXNhZnN0YW5kbWVlcmRhbjZrbT5KYTwv
+cmVpc2Fmc3RhbmRtZWVyZGFuNmttPgogICAgICAgICAgPGxlZXJsaW5na2FuemVsZnN0YW5kaWdy
+ZWl6ZW4+SmE8L2xlZXJsaW5na2FuemVsZnN0YW5kaWdyZWl6ZW4+CiAgICAgICAgICA8aG9lZ2Fh
+dGRlbGVlcmxpbmduYWFyc2Nob29sPk1ldCBkZSBmaWV0cy4gKERhbiBpcyBkZSBmaWV0c3Zlcmdv
+ZWRpbmcg4oKsIDAsMTEgcGVyIGtpbG9tZXRlciB2YW4gaHVpcyBuYWFyIHNjaG9vbCBlbiB0ZXJ1
+ZykuPC9ob2VnYWF0ZGVsZWVybGluZ25hYXJzY2hvb2w+CiAgICAgICAgICA8bGVlcmxpbmdlbnZl
+cnZvZXJhYW52cmFnZW4+SmE8L2xlZXJsaW5nZW52ZXJ2b2VyYWFudnJhZ2VuPgogICAgICAgICAg
+PHNjaG9vbGFkcmVzPkthYXRzbGFuZDwvc2Nob29sYWRyZXM+CiAgICAgICAgICA8c2Nob29saHVp
+c25yPjU8L3NjaG9vbGh1aXNucj4KICAgICAgICAgIDxzY2hvb2xodWlzbGV0dGVyPmI8L3NjaG9v
+bGh1aXNsZXR0ZXI+CiAgICAgICAgICA8c2Nob29saHVpc3RvZXZvZWcgLz4KICAgICAgICAgIDxz
+Y2hvb2xwb3N0Y29kZT44NjA4Q1g8L3NjaG9vbHBvc3Rjb2RlPgogICAgICAgICAgPHNjaG9vbHBs
+YWF0cz5TbmVlazwvc2Nob29scGxhYXRzPgogICAgICAgIDwvZmxlZXJsaW5nZW52ZXJ2b2VyYWFu
+dnJhYWdjaGVja3YyPgogICAgICAgIDxmbGVlcmxpbmdlbnZlcnZvZXJ2M2FhbnZyYWFnPgogICAg
+ICAgICAgPHdlbGtzY2hvb2xqYWFyPjIwMjYgLSAyMDI3PC93ZWxrc2Nob29samFhcj4KICAgICAg
+ICAgIDxpbmdhbmdzZGF0dW0+MS05LTIwMjY8L2luZ2FuZ3NkYXR1bT4KICAgICAgICAgIDxidXJn
+ZXJiZWRyaWpmPkJ1cmdlcjwvYnVyZ2VyYmVkcmlqZj4KICAgICAgICA8L2ZsZWVybGluZ2VudmVy
+dm9lcnYzYWFudnJhYWc+CiAgICAgICAgPGZsZWVybGluZ2VudmVydm9lcnYzZ2VnZXZlbnNidXJn
+ZXI+CiAgICAgICAgICA8dGVsZWZvb25udW1tZXI+MDYxMjM0NTY3ODwvdGVsZWZvb25udW1tZXI+
+CiAgICAgICAgICA8ZW1haWxhZHJlcz52b29yYmVlbGRAZW1haWwubmw8L2VtYWlsYWRyZXM+CiAg
+ICAgICAgICA8d2Vsa2VpYmFubnVtbWVyPk1pam4gZWlnZW4gSUJBTjwvd2Vsa2VpYmFubnVtbWVy
+PgogICAgICAgICAgPGliYW4+Tkw5MUFCTkEwNDE3MTY0MzAwPC9pYmFuPgogICAgICAgICAgPGli
+YW5uYWFtPkouIGRlIFZyaWVzPC9pYmFubmFhbT4KICAgICAgICAgIDxyZWxhdGlldG90bGVlcmxp
+bmc+T3VkZXI8L3JlbGF0aWV0b3RsZWVybGluZz4KICAgICAgICA8L2ZsZWVybGluZ2VudmVydm9l
+cnYzZ2VnZXZlbnNidXJnZXI+CiAgICAgICAgPGZsZWVybGluZ2VudmVydm9lcnYzZ2VnZXZlbnNs
+ZWVybGluZz4KICAgICAgICAgIDxic25sZWVybGluZz4xMTEyMjIzMzM8L2JzbmxlZXJsaW5nPgog
+ICAgICAgICAgPHZvb3JuYW1lbj5TYW5uZTwvdm9vcm5hbWVuPgogICAgICAgICAgPHR1c3NlbnZv
+ZWdzZWw+dmFuIGRlcjwvdHVzc2Vudm9lZ3NlbD4KICAgICAgICAgIDxhY2h0ZXJuYWFtPkJha2tl
+cjwvYWNodGVybmFhbT4KICAgICAgICAgIDxnZXNsYWNodD5NZWlzamU8L2dlc2xhY2h0PgogICAg
+ICAgICAgPGdlYm9vcnRlZGF0dW0+MTItMy0yMDE1PC9nZWJvb3J0ZWRhdHVtPgogICAgICAgICAg
+PHBvc3Rjb2RlPjg2MDFBQjwvcG9zdGNvZGU+CiAgICAgICAgICA8bnVtbWVyPjEyPC9udW1tZXI+
+CiAgICAgICAgICA8aHVpc2xldHRlciAvPgogICAgICAgICAgPG51bW1lcnRvZXZvZWdpbmcgLz4K
+ICAgICAgICAgIDxzdHJhYXQ+S2Vya3N0cmFhdDwvc3RyYWF0PgogICAgICAgICAgPHdvb25wbGFh
+dHM+U25lZWs8L3dvb25wbGFhdHM+CiAgICAgICAgPC9mbGVlcmxpbmdlbnZlcnZvZXJ2M2dlZ2V2
+ZW5zbGVlcmxpbmc+CiAgICAgICAgPGZsZWVybGluZ2VudmVydm9lcnYzZWlnZW5iaWpkcmFnZT4K
+ICAgICAgICAgIDxuZXd5ZWFyPgogICAgICAgICAgICA8aGV0dmVyemFtZWxpbmtvbWVuPkphPC9o
+ZXR2ZXJ6YW1lbGlua29tZW4+CiAgICAgICAgICA8L25ld3llYXI+CiAgICAgICAgICA8YmVsYXN0
+aW5nYWFuZ2lmdGU+YmVsYXN0aW5nYWFuZ2lmdGVfMjAyNS5wZGY8L2JlbGFzdGluZ2FhbmdpZnRl
+PgogICAgICAgIDwvZmxlZXJsaW5nZW52ZXJ2b2VydjNlaWdlbmJpamRyYWdlPgogICAgICAgIDxm
+bGVlcmxpbmdlbnZlcnZvZXJ2M3ZlcnZvZXI+CiAgICAgICAgICA8dHlwZXZlcmdvZWRpbmd2ZXJ2
+b2VyPkZpZXRzPC90eXBldmVyZ29lZGluZ3ZlcnZvZXI+CiAgICAgICAgICA8YmlqbGFnZW4+dmVy
+dm9lcnN2ZXJrbGFyaW5nX3NjaG9vbC5wZGY8L2JpamxhZ2VuPgogICAgICAgIDwvZmxlZXJsaW5n
+ZW52ZXJ2b2VydjN2ZXJ2b2VyPgogICAgICAgIDxmbGVlcmxpbmdlbnZlcnZvZXJ2M3RvZWxpY2h0
+aW5nPgogICAgICAgICAgPGV4dHJhdG9lbGljaHRpbmc+Vm9vcmJlZWxkYmVyaWNodCBBIC0gYmFz
+aXNzY2VuYXJpbyAoY29udHJhY3QgdjEuNyksIHJlbGF0aWUgdG90IGxlZXJsaW5nOiBPdWRlci48
+L2V4dHJhdG9lbGljaHRpbmc+CiAgICAgICAgPC9mbGVlcmxpbmdlbnZlcnZvZXJ2M3RvZWxpY2h0
+aW5nPgogICAgICA8L2Fuc3dlcnM+CiAgICA8L2Zvcm0+CiAgPC9FTEVNRU5URU4+CjwvRk9STVVM
+SUVSPgo=</tem:aanvraagxmldata>
+        </tem:opslaanAanvraagNatuurlijkPersoon>
+    </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            <con:assertion type="SOAP Response" id="8ff753cb-84e4-4ab2-9faf-388522bb5239"/>
+            <con:assertion type="SOAP Fault Assertion" id="c8e058ce-ac64-440b-96ef-e05b245f1e62"/>
+            <con:assertion type="Simple Contains" id="c4b8b866-43d1-428b-be0f-030b7f04a9c0" name="Zaakidentificatie terug">
+              <con:configuration>
+                <token>opslaanAanvraagNatuurlijkPersoonResult></token>
+                <ignoreCase>false</ignoreCase>
+                <useRegEx>false</useRegEx>
+              </con:configuration>
+            </con:assertion>
+            <con:credentials>
+              <con:authType>No Authorization</con:authType>
+            </con:credentials>
+            <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+            <con:jmsPropertyConfig/>
+            <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IGeneriekeFormulierAfhandeling/opslaanAanvraagNatuurlijkPersoon"/>
+            <con:wsrmConfig version="1.2"/>
+          </con:request>
+        </con:config>
+      </con:testStep>
+      <con:testStep type="request" name="02-opslaanAanvraagNatuurlijkPersoon-B-so-eigen-adres" id="cc960db2-848c-422b-a09d-bb26009c62be">
+        <con:settings/>
+        <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+          <con:interface>BasicHttpBinding_IGeneriekeFormulierAfhandeling</con:interface>
+          <con:operation>opslaanAanvraagNatuurlijkPersoon</con:operation>
+          <con:request name="02-opslaanAanvraagNatuurlijkPersoon-B-so-eigen-adres" id="ebf48692-11b7-43e3-bb8b-729dcfc44df7">
+            <con:settings>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+            </con:settings>
+            <con:encoding>UTF-8</con:encoding>
+            <con:endpoint>${#TestCase#Endpoint}services/WebformulierenVerwerker</con:endpoint>
+            <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <tem:opslaanAanvraagNatuurlijkPersoon>
+            <tem:afzenderbsn>900106505</tem:afzenderbsn>
+            <tem:aanvraagtype>leerlingenvervoer</tem:aanvraagtype>
+            <tem:omschrijving>aanvraag leerlingenvervoer</tem:omschrijving>
+            <tem:vertrouwelijkheid>intern</tem:vertrouwelijkheid>
+            <tem:aanvraagpdfname>Aanvraag Leerlingenvervoer.pdf</tem:aanvraagpdfname>
+            <tem:aanvraagpdfdata>JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBv
+Ymo8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PmVuZG9iagozIDAgb2JqPDwvVHlw
+ZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgMjAwIDIwMF0+PmVuZG9iagp0cmFpbGVy
+PDwvUm9vdCAxIDAgUj4+CiUlRU9GCg==</tem:aanvraagpdfdata>
+            <tem:aanvraagxmldata>PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPEZPUk1VTElFUj4KICA8IS0t
+IEdlZ2VuZXJlZXJkIGRvb3IgV2ViZm9ybXVsaWVyZW5WZXJ3ZXJrZXJfUGFzc3Rocm91Z2gueG1s
+LCB2ZXJzaWUgMS4xICgyMiBqdWxpIDIwMjYpIC0gYnJvbi9iZWhlZXI6IGh0dHBzOi8vZ2l0aHVi
+LmNvbS9TdWR3ZXN0LUZyeXNsYW4vV2ViZm9ybXVsaWVyZW5WZXJ3ZXJrZXIgLS0+CiAgPEZPUk1V
+TElFUklEPkFhbnZyYWFnIExlZXJsaW5nZW52ZXJ2b2VyPC9GT1JNVUxJRVJJRD4KICA8REFUVU1W
+RVJaRU5ESU5HPjIwMjYtMTItMTVUMTA6MDA6MDAuMDAwMDAwMCswMTowMDwvREFUVU1WRVJaRU5E
+SU5HPgogIDxFTEVNRU5URU4+CiAgICA8Zm9ybSBzY2VuYXJpb0lEPSJzY0xlZXJsaW5nZW5WZXJ2
+b2VyVjMiIHhtbDpsYW5nPSJubC1ubCI+CiAgICAgIDxhbnN3ZXJzPgogICAgICAgIDxnbG9iYWxz
+PgogICAgICAgICAgPGtlbm1lcmthYW52cmFhZz5TV0Ytdm9vcmJlZWxkLUItc28tZWlnZW4tYWRy
+ZXM8L2tlbm1lcmthYW52cmFhZz4KICAgICAgICAgIDxzY2hvb2xqYWFyPjIwMjYgLSAyMDI3PC9z
+Y2hvb2xqYWFyPgogICAgICAgICAgPHN0dWY+CiAgICAgICAgICAgIDxpbnA+CiAgICAgICAgICAg
+ICAgPGJzbj45MDAxMDY1MDU8L2Jzbj4KICAgICAgICAgICAgPC9pbnA+CiAgICAgICAgICA8L3N0
+dWY+CiAgICAgICAgPC9nbG9iYWxzPgogICAgICAgIDxmbGVlcmxpbmdlbnZlcnZvZXJhYW52cmFh
+Z2NoZWNrdjI+CiAgICAgICAgICA8bGVlcmxpbmd2ZXJibGlqZnRzd2Y+SmE8L2xlZXJsaW5ndmVy
+YmxpamZ0c3dmPgogICAgICAgICAgPGRpY2h0c3RiaWp6aWpuZGV0b2VnYW5rZWxpamtlc2Nob29s
+PkphPC9kaWNodHN0YmlqemlqbmRldG9lZ2Fua2VsaWprZXNjaG9vbD4KICAgICAgICAgIDx3ZWxr
+b25kZXJ3aWpzdm9sZ3RsZWVybGluZz5TcGVjaWFhbCBPbmRlcndpanMgKFNPKTwvd2Vsa29uZGVy
+d2lqc3ZvbGd0bGVlcmxpbmc+CiAgICAgICAgICA8d2Vsa2VzY2hvb2xrZXV6ZT5HdXlvdDwvd2Vs
+a2VzY2hvb2xrZXV6ZT4KICAgICAgICAgIDxyZWlzYWZzdGFuZG1lZXJkYW42a20+SmE8L3JlaXNh
+ZnN0YW5kbWVlcmRhbjZrbT4KICAgICAgICAgIDxsZWVybGluZ2thbnplbGZzdGFuZGlncmVpemVu
+Pk5lZSwgam9uZ2VyIGRhbiAxMCBqYWFyPC9sZWVybGluZ2thbnplbGZzdGFuZGlncmVpemVuPgog
+ICAgICAgICAgPGhvZWdhYXRkZWxlZXJsaW5nbmFhcnNjaG9vbD5CZWdlbGVpZGVuIGRlIG91ZGVy
+cyBkZSBsZWVybGluZyBtZXQgaGV0IG9wZW5iYWFyIHZlcnZvZXIgbmFhciBzY2hvb2w/PC9ob2Vn
+YWF0ZGVsZWVybGluZ25hYXJzY2hvb2w+CiAgICAgICAgICA8bGVlcmxpbmdlbnZlcnZvZXJhYW52
+cmFnZW4+SmE8L2xlZXJsaW5nZW52ZXJ2b2VyYWFudnJhZ2VuPgogICAgICAgICAgPHNjaG9vbGFk
+cmVzPkhhdmVuc3RyYWF0PC9zY2hvb2xhZHJlcz4KICAgICAgICAgIDxzY2hvb2xodWlzbnI+MTwv
+c2Nob29saHVpc25yPgogICAgICAgICAgPHNjaG9vbGh1aXNsZXR0ZXIgLz4KICAgICAgICAgIDxz
+Y2hvb2xodWlzdG9ldm9lZz4/PC9zY2hvb2xodWlzdG9ldm9lZz4KICAgICAgICAgIDxzY2hvb2xw
+b3N0Y29kZT44NDQzQ0M8L3NjaG9vbHBvc3Rjb2RlPgogICAgICAgICAgPHNjaG9vbHBsYWF0cz5I
+ZWVyZW52ZWVuPC9zY2hvb2xwbGFhdHM+CiAgICAgICAgPC9mbGVlcmxpbmdlbnZlcnZvZXJhYW52
+cmFhZ2NoZWNrdjI+CiAgICAgICAgPGZsZWVybGluZ2VudmVydm9lcnYzYWFudnJhYWc+CiAgICAg
+ICAgICA8d2Vsa3NjaG9vbGphYXI+MjAyNiAtIDIwMjc8L3dlbGtzY2hvb2xqYWFyPgogICAgICAg
+ICAgPGluZ2FuZ3NkYXR1bT4xLTktMjAyNjwvaW5nYW5nc2RhdHVtPgogICAgICAgICAgPGJ1cmdl
+cmJlZHJpamY+QnVyZ2VyPC9idXJnZXJiZWRyaWpmPgogICAgICAgIDwvZmxlZXJsaW5nZW52ZXJ2
+b2VydjNhYW52cmFhZz4KICAgICAgICA8ZmxlZXJsaW5nZW52ZXJ2b2VydjNnZWdldmVuc2J1cmdl
+cj4KICAgICAgICAgIDx0ZWxlZm9vbm51bW1lcj4wNjEyMzQ1Njc4PC90ZWxlZm9vbm51bW1lcj4K
+ICAgICAgICAgIDxlbWFpbGFkcmVzPnZvb3JiZWVsZEBlbWFpbC5ubDwvZW1haWxhZHJlcz4KICAg
+ICAgICAgIDx3ZWxrZWliYW5udW1tZXI+RGUgSUJBTiB2YW4gbWlqbiBwYXJ0bmVyPC93ZWxrZWli
+YW5udW1tZXI+CiAgICAgICAgICA8aWJhbj5OTDIwSU5HQjAwMDEyMzQ1Njc8L2liYW4+CiAgICAg
+ICAgICA8aWJhbm5hYW0+TS4gSmFuc2VuPC9pYmFubmFhbT4KICAgICAgICAgIDxyZWxhdGlldG90
+bGVlcmxpbmc+VmVyem9yZ2VyPC9yZWxhdGlldG90bGVlcmxpbmc+CiAgICAgICAgPC9mbGVlcmxp
+bmdlbnZlcnZvZXJ2M2dlZ2V2ZW5zYnVyZ2VyPgogICAgICAgIDxmbGVlcmxpbmdlbnZlcnZvZXJ2
+M2dlZ2V2ZW5zbGVlcmxpbmc+CiAgICAgICAgICA8YnNubGVlcmxpbmc+MTExMjIyMzMzPC9ic25s
+ZWVybGluZz4KICAgICAgICAgIDx2b29ybmFtZW4+QnJhbTwvdm9vcm5hbWVuPgogICAgICAgICAg
+PHR1c3NlbnZvZWdzZWwgLz4KICAgICAgICAgIDxhY2h0ZXJuYWFtPlZpc3NlcjwvYWNodGVybmFh
+bT4KICAgICAgICAgIDxnZXNsYWNodD5Kb25nZW48L2dlc2xhY2h0PgogICAgICAgICAgPGdlYm9v
+cnRlZGF0dW0+NS02LTIwMTg8L2dlYm9vcnRlZGF0dW0+CiAgICAgICAgICA8cG9zdGNvZGU+ODQ0
+MUFCPC9wb3N0Y29kZT4KICAgICAgICAgIDxudW1tZXI+MjI8L251bW1lcj4KICAgICAgICAgIDxo
+dWlzbGV0dGVyIC8+CiAgICAgICAgICA8bnVtbWVydG9ldm9lZ2luZyAvPgogICAgICAgICAgPHN0
+cmFhdD5TY2hvdGVybGFuZHNld2VnPC9zdHJhYXQ+CiAgICAgICAgICA8d29vbnBsYWF0cz5IZWVy
+ZW52ZWVuPC93b29ucGxhYXRzPgogICAgICAgIDwvZmxlZXJsaW5nZW52ZXJ2b2VydjNnZWdldmVu
+c2xlZXJsaW5nPgogICAgICAgIDxmbGVlcmxpbmdlbnZlcnZvZXJ2M2VpZ2VuYmlqZHJhZ2U+CiAg
+ICAgICAgICA8bmV3eWVhcj4KICAgICAgICAgICAgPGhldHZlcnphbWVsaW5rb21lbj5KYTwvaGV0
+dmVyemFtZWxpbmtvbWVuPgogICAgICAgICAgPC9uZXd5ZWFyPgogICAgICAgICAgPGJlbGFzdGlu
+Z2FhbmdpZnRlPmJlbGFzdGluZ2FhbmdpZnRlXzIwMjUucGRmPC9iZWxhc3RpbmdhYW5naWZ0ZT4K
+ICAgICAgICA8L2ZsZWVybGluZ2VudmVydm9lcnYzZWlnZW5iaWpkcmFnZT4KICAgICAgICA8Zmxl
+ZXJsaW5nZW52ZXJ2b2VydjN2ZXJ2b2VyPgogICAgICAgICAgPHR5cGV2ZXJnb2VkaW5ndmVydm9l
+cj5PcGVuYmFhciB2ZXJ2b2VyIHplbGZzdGFuZGlnPC90eXBldmVyZ29lZGluZ3ZlcnZvZXI+CiAg
+ICAgICAgICA8YmlqbGFnZW4+dmVydm9lcnN2ZXJrbGFyaW5nX3NjaG9vbC5wZGY8L2JpamxhZ2Vu
+PgogICAgICAgIDwvZmxlZXJsaW5nZW52ZXJ2b2VydjN2ZXJ2b2VyPgogICAgICAgIDxmbGVlcmxp
+bmdlbnZlcnZvZXJ2M3RvZWxpY2h0aW5nPgogICAgICAgICAgPGV4dHJhdG9lbGljaHRpbmc+Vm9v
+cmJlZWxkYmVyaWNodCBCIC0gU08tb25kZXJ3aWpzLCBsZWVybGluZyBoZWVmdCBlZW4gZWlnZW4g
+YWRyZXMgKGFuZGVycyBkYW4gZGUgYWFudnJhZ2VyKSwgcmVsYXRpZSB0b3QgbGVlcmxpbmc6IFZl
+cnpvcmdlci48L2V4dHJhdG9lbGljaHRpbmc+CiAgICAgICAgPC9mbGVlcmxpbmdlbnZlcnZvZXJ2
+M3RvZWxpY2h0aW5nPgogICAgICA8L2Fuc3dlcnM+CiAgICA8L2Zvcm0+CiAgPC9FTEVNRU5URU4+
+CjwvRk9STVVMSUVSPgo=</tem:aanvraagxmldata>
+        </tem:opslaanAanvraagNatuurlijkPersoon>
+    </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            <con:assertion type="SOAP Response" id="a0cfdc38-b975-464c-9842-f2af5d3a193d"/>
+            <con:assertion type="SOAP Fault Assertion" id="0b8e3d81-d105-4604-80ac-947ad35ff562"/>
+            <con:assertion type="Simple Contains" id="77cbb443-3ebd-4352-bc92-9f2bba56d5a7" name="Zaakidentificatie terug">
+              <con:configuration>
+                <token>opslaanAanvraagNatuurlijkPersoonResult></token>
+                <ignoreCase>false</ignoreCase>
+                <useRegEx>false</useRegEx>
+              </con:configuration>
+            </con:assertion>
+            <con:credentials>
+              <con:authType>No Authorization</con:authType>
+            </con:credentials>
+            <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+            <con:jmsPropertyConfig/>
+            <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IGeneriekeFormulierAfhandeling/opslaanAanvraagNatuurlijkPersoon"/>
+            <con:wsrmConfig version="1.2"/>
+          </con:request>
+        </con:config>
+      </con:testStep>
+      <con:testStep type="request" name="03-opslaanAanvraagNatuurlijkPersoon-C-organisatie" id="553fd3c8-b4b8-497e-8e47-12af84a98c24">
+        <con:settings/>
+        <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+          <con:interface>BasicHttpBinding_IGeneriekeFormulierAfhandeling</con:interface>
+          <con:operation>opslaanAanvraagNatuurlijkPersoon</con:operation>
+          <con:request name="03-opslaanAanvraagNatuurlijkPersoon-C-organisatie" id="eb9c002f-c2a9-45f3-b763-833f68b3781f">
+            <con:settings>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+            </con:settings>
+            <con:encoding>UTF-8</con:encoding>
+            <con:endpoint>${#TestCase#Endpoint}services/WebformulierenVerwerker</con:endpoint>
+            <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <tem:opslaanAanvraagNatuurlijkPersoon>
+            <tem:afzenderbsn>900106505</tem:afzenderbsn>
+            <tem:aanvraagtype>leerlingenvervoer</tem:aanvraagtype>
+            <tem:omschrijving>aanvraag leerlingenvervoer</tem:omschrijving>
+            <tem:vertrouwelijkheid>intern</tem:vertrouwelijkheid>
+            <tem:aanvraagpdfname>Aanvraag Leerlingenvervoer.pdf</tem:aanvraagpdfname>
+            <tem:aanvraagpdfdata>JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBv
+Ymo8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PmVuZG9iagozIDAgb2JqPDwvVHlw
+ZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgMjAwIDIwMF0+PmVuZG9iagp0cmFpbGVy
+PDwvUm9vdCAxIDAgUj4+CiUlRU9GCg==</tem:aanvraagpdfdata>
+            <tem:aanvraagxmldata>PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPEZPUk1VTElFUj4KICA8IS0t
+IEdlZ2VuZXJlZXJkIGRvb3IgV2ViZm9ybXVsaWVyZW5WZXJ3ZXJrZXJfUGFzc3Rocm91Z2gueG1s
+LCB2ZXJzaWUgMS4xICgyMiBqdWxpIDIwMjYpIC0gYnJvbi9iZWhlZXI6IGh0dHBzOi8vZ2l0aHVi
+LmNvbS9TdWR3ZXN0LUZyeXNsYW4vV2ViZm9ybXVsaWVyZW5WZXJ3ZXJrZXIgLS0+CiAgPEZPUk1V
+TElFUklEPkFhbnZyYWFnIExlZXJsaW5nZW52ZXJ2b2VyPC9GT1JNVUxJRVJJRD4KICA8REFUVU1W
+RVJaRU5ESU5HPjIwMjYtMTItMTVUMTA6MDA6MDAuMDAwMDAwMCswMTowMDwvREFUVU1WRVJaRU5E
+SU5HPgogIDxFTEVNRU5URU4+CiAgICA8Zm9ybSBzY2VuYXJpb0lEPSJzY0xlZXJsaW5nZW5WZXJ2
+b2VyVjMiIHhtbDpsYW5nPSJubC1ubCI+CiAgICAgIDxhbnN3ZXJzPgogICAgICAgIDxnbG9iYWxz
+PgogICAgICAgICAgPGtlbm1lcmthYW52cmFhZz5TV0Ytdm9vcmJlZWxkLUMtb3JnYW5pc2F0aWU8
+L2tlbm1lcmthYW52cmFhZz4KICAgICAgICAgIDxzY2hvb2xqYWFyPjIwMjYgLSAyMDI3PC9zY2hv
+b2xqYWFyPgogICAgICAgICAgPHN0dWY+CiAgICAgICAgICAgIDxpbnA+CiAgICAgICAgICAgICAg
+PGJzbj45MDAxMDY1MDU8L2Jzbj4KICAgICAgICAgICAgPC9pbnA+CiAgICAgICAgICA8L3N0dWY+
+CiAgICAgICAgPC9nbG9iYWxzPgogICAgICAgIDxmbGVlcmxpbmdlbnZlcnZvZXJhYW52cmFhZ2No
+ZWNrdjI+CiAgICAgICAgICA8bGVlcmxpbmd2ZXJibGlqZnRzd2Y+SmE8L2xlZXJsaW5ndmVyYmxp
+amZ0c3dmPgogICAgICAgICAgPGRpY2h0c3RiaWp6aWpuZGV0b2VnYW5rZWxpamtlc2Nob29sPkph
+PC9kaWNodHN0YmlqemlqbmRldG9lZ2Fua2VsaWprZXNjaG9vbD4KICAgICAgICAgIDx3ZWxrb25k
+ZXJ3aWpzdm9sZ3RsZWVybGluZz5Wb29ydGdlemV0IFNwZWNpYWFsIE9uZGVyd2lqcyAoVlNPKTwv
+d2Vsa29uZGVyd2lqc3ZvbGd0bGVlcmxpbmc+CiAgICAgICAgICA8d2Vsa2VzY2hvb2xrZXV6ZT5B
+dXJ1bSBDb2xsZWdlPC93ZWxrZXNjaG9vbGtldXplPgogICAgICAgICAgPHJlaXNhZnN0YW5kbWVl
+cmRhbjZrbT5KYTwvcmVpc2Fmc3RhbmRtZWVyZGFuNmttPgogICAgICAgICAgPGxlZXJsaW5na2Fu
+emVsZnN0YW5kaWdyZWl6ZW4+TmVlLCBoYW5kaWNhcDwvbGVlcmxpbmdrYW56ZWxmc3RhbmRpZ3Jl
+aXplbj4KICAgICAgICAgIDxob2VnYWF0ZGVsZWVybGluZ25hYXJzY2hvb2w+QmVnZWxlaWRlbiBk
+ZSBvdWRlcnMgZGUgbGVlcmxpbmcgbWV0IGVpZ2VuIHZlcnZvZXIgbmFhciBzY2hvb2w/PC9ob2Vn
+YWF0ZGVsZWVybGluZ25hYXJzY2hvb2w+CiAgICAgICAgICA8bGVlcmxpbmdlbnZlcnZvZXJhYW52
+cmFnZW4+SmE8L2xlZXJsaW5nZW52ZXJ2b2VyYWFudnJhZ2VuPgogICAgICAgICAgPHNjaG9vbGFk
+cmVzPkF1cnVtPC9zY2hvb2xhZHJlcz4KICAgICAgICAgIDxzY2hvb2xodWlzbnI+MTA8L3NjaG9v
+bGh1aXNucj4KICAgICAgICAgIDxzY2hvb2xodWlzbGV0dGVyIC8+CiAgICAgICAgICA8c2Nob29s
+aHVpc3RvZXZvZWcgLz4KICAgICAgICAgIDxzY2hvb2xwb3N0Y29kZT44OTM0Q0o8L3NjaG9vbHBv
+c3Rjb2RlPgogICAgICAgICAgPHNjaG9vbHBsYWF0cz5MZWV1d2FyZGVuPC9zY2hvb2xwbGFhdHM+
+CiAgICAgICAgPC9mbGVlcmxpbmdlbnZlcnZvZXJhYW52cmFhZ2NoZWNrdjI+CiAgICAgICAgPGZs
+ZWVybGluZ2VudmVydm9lcnYzYWFudnJhYWc+CiAgICAgICAgICA8d2Vsa3NjaG9vbGphYXI+MjAy
+NiAtIDIwMjc8L3dlbGtzY2hvb2xqYWFyPgogICAgICAgICAgPGluZ2FuZ3NkYXR1bT4xLTktMjAy
+NjwvaW5nYW5nc2RhdHVtPgogICAgICAgICAgPGJ1cmdlcmJlZHJpamY+T3JnYW5pc2F0aWU8L2J1
+cmdlcmJlZHJpamY+CiAgICAgICAgPC9mbGVlcmxpbmdlbnZlcnZvZXJ2M2FhbnZyYWFnPgogICAg
+ICAgIDxmbGVlcmxpbmdlbnZlcnZvZXJ2M2dlZ2V2ZW5zYnVyZ2VyPgogICAgICAgICAgPHRlbGVm
+b29ubnVtbWVyIC8+CiAgICAgICAgICA8ZW1haWxhZHJlcz52b29yYmVlbGRAZW1haWwubmw8L2Vt
+YWlsYWRyZXM+CiAgICAgICAgICA8d2Vsa2VpYmFubnVtbWVyPk9wIGhldCBJQkFOIHZhbiBkZSBi
+ZXdpbmR2b2VyZGVyL2N1cmF0b3IgKGJlaGVlcnJla2VuaW5nKTwvd2Vsa2VpYmFubnVtbWVyPgog
+ICAgICAgICAgPGliYW4+Tkw2NVJBQk8wMTIzNDU2Nzg5PC9pYmFuPgogICAgICAgICAgPGliYW5u
+YWFtPlN0aWNodGluZyBWb29yYmVlbGR6b3JnPC9pYmFubmFhbT4KICAgICAgICAgIDxyZWxhdGll
+dG90bGVlcmxpbmc+QmV3aW5kdm9lcmRlcjwvcmVsYXRpZXRvdGxlZXJsaW5nPgogICAgICAgIDwv
+ZmxlZXJsaW5nZW52ZXJ2b2VydjNnZWdldmVuc2J1cmdlcj4KICAgICAgICA8ZmxlZXJsaW5nZW52
+ZXJ2b2VydjNnZWdldmVuc29yZ2FuaXNhdGllPgogICAgICAgICAgPGJlZHJpamZzbmFhbT5TdGlj
+aHRpbmcgVm9vcmJlZWxkPC9iZWRyaWpmc25hYW0+CiAgICAgICAgICA8dm9vcm5hbWVuPkphbjwv
+dm9vcm5hbWVuPgogICAgICAgICAgPHR1c3NlbnZvZWdzZWw+dmFuIGRlcjwvdHVzc2Vudm9lZ3Nl
+bD4KICAgICAgICAgIDxhY2h0ZXJuYWFtPkJlcmc8L2FjaHRlcm5hYW0+CiAgICAgICAgICA8dGVs
+ZWZvb25udW1tZXI+MDUxMjM0NTY3ODwvdGVsZWZvb25udW1tZXI+CiAgICAgICAgPC9mbGVlcmxp
+bmdlbnZlcnZvZXJ2M2dlZ2V2ZW5zb3JnYW5pc2F0aWU+CiAgICAgICAgPGZsZWVybGluZ2VudmVy
+dm9lcnYzZ2VnZXZlbnNsZWVybGluZz4KICAgICAgICAgIDxic25sZWVybGluZz4xMTEyMjIzMzM8
+L2JzbmxlZXJsaW5nPgogICAgICAgICAgPHZvb3JuYW1lbj5GZW5uYTwvdm9vcm5hbWVuPgogICAg
+ICAgICAgPHR1c3NlbnZvZWdzZWw+ZGU8L3R1c3NlbnZvZWdzZWw+CiAgICAgICAgICA8YWNodGVy
+bmFhbT5Cb2VyPC9hY2h0ZXJuYWFtPgogICAgICAgICAgPGdlc2xhY2h0PkFuZGVyczwvZ2VzbGFj
+aHQ+CiAgICAgICAgICA8Z2Vib29ydGVkYXR1bT4yMC0xMS0yMDEyPC9nZWJvb3J0ZWRhdHVtPgog
+ICAgICAgICAgPHBvc3Rjb2RlPjg5MzRDSjwvcG9zdGNvZGU+CiAgICAgICAgICA8bnVtbWVyPjU8
+L251bW1lcj4KICAgICAgICAgIDxodWlzbGV0dGVyIC8+CiAgICAgICAgICA8bnVtbWVydG9ldm9l
+Z2luZyAvPgogICAgICAgICAgPHN0cmFhdD5BdXJ1bTwvc3RyYWF0PgogICAgICAgICAgPHdvb25w
+bGFhdHM+TGVldXdhcmRlbjwvd29vbnBsYWF0cz4KICAgICAgICA8L2ZsZWVybGluZ2VudmVydm9l
+cnYzZ2VnZXZlbnNsZWVybGluZz4KICAgICAgICA8ZmxlZXJsaW5nZW52ZXJ2b2VydjNlaWdlbmJp
+amRyYWdlPgogICAgICAgICAgPG5ld3llYXI+CiAgICAgICAgICAgIDxoZXR2ZXJ6YW1lbGlua29t
+ZW4+TmVlPC9oZXR2ZXJ6YW1lbGlua29tZW4+CiAgICAgICAgICA8L25ld3llYXI+CiAgICAgICAg
+ICA8YmVsYXN0aW5nYWFuZ2lmdGUgLz4KICAgICAgICA8L2ZsZWVybGluZ2VudmVydm9lcnYzZWln
+ZW5iaWpkcmFnZT4KICAgICAgICA8ZmxlZXJsaW5nZW52ZXJ2b2VydjN2ZXJ2b2VyPgogICAgICAg
+ICAgPHR5cGV2ZXJnb2VkaW5ndmVydm9lcj5FaWdlbiB2ZXJ2b2VyIChhdXRvKTwvdHlwZXZlcmdv
+ZWRpbmd2ZXJ2b2VyPgogICAgICAgICAgPGJpamxhZ2VuPnZlcnZvZXJzdmVya2xhcmluZ19zY2hv
+b2wucGRmPC9iaWpsYWdlbj4KICAgICAgICA8L2ZsZWVybGluZ2VudmVydm9lcnYzdmVydm9lcj4K
+ICAgICAgICA8ZmxlZXJsaW5nZW52ZXJ2b2VydjN0b2VsaWNodGluZz4KICAgICAgICAgIDxleHRy
+YXRvZWxpY2h0aW5nPlZvb3JiZWVsZGJlcmljaHQgQyAtIG5hbWVucyBvcmdhbmlzYXRpZSwgZWln
+ZW4gdmVydm9lciwgZWlnZW4gYmlqZHJhZ2UgbmlldCB2YW4gdG9lcGFzc2luZywgcmVsYXRpZSB0
+b3QgbGVlcmxpbmc6IEJld2luZHZvZXJkZXIuPC9leHRyYXRvZWxpY2h0aW5nPgogICAgICAgIDwv
+ZmxlZXJsaW5nZW52ZXJ2b2VydjN0b2VsaWNodGluZz4KICAgICAgPC9hbnN3ZXJzPgogICAgPC9m
+b3JtPgogIDwvRUxFTUVOVEVOPgo8L0ZPUk1VTElFUj4K</tem:aanvraagxmldata>
+        </tem:opslaanAanvraagNatuurlijkPersoon>
+    </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            <con:assertion type="SOAP Response" id="e9b322e2-f1c2-4e5e-a70c-bc5a16481b44"/>
+            <con:assertion type="SOAP Fault Assertion" id="4b82224a-c221-4ac8-85c7-cec62a01ca66"/>
+            <con:assertion type="Simple Contains" id="36e711d8-094b-430f-9ff8-8f77c08a1aa5" name="Zaakidentificatie terug">
+              <con:configuration>
+                <token>opslaanAanvraagNatuurlijkPersoonResult></token>
+                <ignoreCase>false</ignoreCase>
+                <useRegEx>false</useRegEx>
+              </con:configuration>
+            </con:assertion>
+            <con:credentials>
+              <con:authType>No Authorization</con:authType>
+            </con:credentials>
+            <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+            <con:jmsPropertyConfig/>
+            <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IGeneriekeFormulierAfhandeling/opslaanAanvraagNatuurlijkPersoon"/>
+            <con:wsrmConfig version="1.2"/>
+          </con:request>
+        </con:config>
+      </con:testStep>
+      <con:testStep type="request" name="04-opslaanAanvraagNatuurlijkPersoon-D-geen-vervoer" id="c1ebca48-6a14-4274-99ba-0e94838f8007">
+        <con:settings/>
+        <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+          <con:interface>BasicHttpBinding_IGeneriekeFormulierAfhandeling</con:interface>
+          <con:operation>opslaanAanvraagNatuurlijkPersoon</con:operation>
+          <con:request name="04-opslaanAanvraagNatuurlijkPersoon-D-geen-vervoer" id="d95d1403-3839-4fe8-8b31-853386f3b1b5">
+            <con:settings>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+            </con:settings>
+            <con:encoding>UTF-8</con:encoding>
+            <con:endpoint>${#TestCase#Endpoint}services/WebformulierenVerwerker</con:endpoint>
+            <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <tem:opslaanAanvraagNatuurlijkPersoon>
+            <tem:afzenderbsn>900106505</tem:afzenderbsn>
+            <tem:aanvraagtype>leerlingenvervoer</tem:aanvraagtype>
+            <tem:omschrijving>aanvraag leerlingenvervoer</tem:omschrijving>
+            <tem:vertrouwelijkheid>intern</tem:vertrouwelijkheid>
+            <tem:aanvraagpdfname>Aanvraag Leerlingenvervoer.pdf</tem:aanvraagpdfname>
+            <tem:aanvraagpdfdata>JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBv
+Ymo8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PmVuZG9iagozIDAgb2JqPDwvVHlw
+ZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgMjAwIDIwMF0+PmVuZG9iagp0cmFpbGVy
+PDwvUm9vdCAxIDAgUj4+CiUlRU9GCg==</tem:aanvraagpdfdata>
+            <tem:aanvraagxmldata>PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPEZPUk1VTElFUj4KICA8IS0t
+IEdlZ2VuZXJlZXJkIGRvb3IgV2ViZm9ybXVsaWVyZW5WZXJ3ZXJrZXJfUGFzc3Rocm91Z2gueG1s
+LCB2ZXJzaWUgMS4xICgyMiBqdWxpIDIwMjYpIC0gYnJvbi9iZWhlZXI6IGh0dHBzOi8vZ2l0aHVi
+LmNvbS9TdWR3ZXN0LUZyeXNsYW4vV2ViZm9ybXVsaWVyZW5WZXJ3ZXJrZXIgLS0+CiAgPEZPUk1V
+TElFUklEPkFhbnZyYWFnIExlZXJsaW5nZW52ZXJ2b2VyPC9GT1JNVUxJRVJJRD4KICA8REFUVU1W
+RVJaRU5ESU5HPjIwMjYtMTItMTVUMTA6MDA6MDAuMDAwMDAwMCswMTowMDwvREFUVU1WRVJaRU5E
+SU5HPgogIDxFTEVNRU5URU4+CiAgICA8Zm9ybSBzY2VuYXJpb0lEPSJzY0xlZXJsaW5nZW5WZXJ2
+b2VyVjMiIHhtbDpsYW5nPSJubC1ubCI+CiAgICAgIDxhbnN3ZXJzPgogICAgICAgIDxnbG9iYWxz
+PgogICAgICAgICAgPGtlbm1lcmthYW52cmFhZz5TV0Ytdm9vcmJlZWxkLUQtZ2Vlbi12ZXJ2b2Vy
+PC9rZW5tZXJrYWFudnJhYWc+CiAgICAgICAgICA8c2Nob29samFhcj4yMDI2IC0gMjAyNzwvc2No
+b29samFhcj4KICAgICAgICAgIDxzdHVmPgogICAgICAgICAgICA8aW5wPgogICAgICAgICAgICAg
+IDxic24+OTAwMTA2NTA1PC9ic24+CiAgICAgICAgICAgIDwvaW5wPgogICAgICAgICAgPC9zdHVm
+PgogICAgICAgIDwvZ2xvYmFscz4KICAgICAgICA8ZmxlZXJsaW5nZW52ZXJ2b2VyYWFudnJhYWdj
+aGVja3YyPgogICAgICAgICAgPGxlZXJsaW5ndmVyYmxpamZ0c3dmPkphPC9sZWVybGluZ3ZlcmJs
+aWpmdHN3Zj4KICAgICAgICAgIDxkaWNodHN0YmlqemlqbmRldG9lZ2Fua2VsaWprZXNjaG9vbD5K
+YTwvZGljaHRzdGJpanppam5kZXRvZWdhbmtlbGlqa2VzY2hvb2w+CiAgICAgICAgICA8d2Vsa29u
+ZGVyd2lqc3ZvbGd0bGVlcmxpbmc+UmVndWxpZXIgQmFzaXMgT25kZXJ3aWpzPC93ZWxrb25kZXJ3
+aWpzdm9sZ3RsZWVybGluZz4KICAgICAgICAgIDx3ZWxrZXNjaG9vbGtldXplPlPDumR3ZXN0ZXI8
+L3dlbGtlc2Nob29sa2V1emU+CiAgICAgICAgICA8cmVpc2Fmc3RhbmRtZWVyZGFuNmttPkphPC9y
+ZWlzYWZzdGFuZG1lZXJkYW42a20+CiAgICAgICAgICA8bGVlcmxpbmdrYW56ZWxmc3RhbmRpZ3Jl
+aXplbj5KYTwvbGVlcmxpbmdrYW56ZWxmc3RhbmRpZ3JlaXplbj4KICAgICAgICAgIDxob2VnYWF0
+ZGVsZWVybGluZ25hYXJzY2hvb2w+TWV0IGhldCBvcGVuYmFhciB2ZXJ2b2VyLiAoT1YtcGFzKS48
+L2hvZWdhYXRkZWxlZXJsaW5nbmFhcnNjaG9vbD4KICAgICAgICAgIDxsZWVybGluZ2VudmVydm9l
+cmFhbnZyYWdlbj5KYTwvbGVlcmxpbmdlbnZlcnZvZXJhYW52cmFnZW4+CiAgICAgICAgICA8c2No
+b29sYWRyZXM+S2FhdHNsYW5kPC9zY2hvb2xhZHJlcz4KICAgICAgICAgIDxzY2hvb2xodWlzbnI+
+NTwvc2Nob29saHVpc25yPgogICAgICAgICAgPHNjaG9vbGh1aXNsZXR0ZXI+Yjwvc2Nob29saHVp
+c2xldHRlcj4KICAgICAgICAgIDxzY2hvb2xodWlzdG9ldm9lZyAvPgogICAgICAgICAgPHNjaG9v
+bHBvc3Rjb2RlPjg2MDhDWDwvc2Nob29scG9zdGNvZGU+CiAgICAgICAgICA8c2Nob29scGxhYXRz
+PlNuZWVrPC9zY2hvb2xwbGFhdHM+CiAgICAgICAgPC9mbGVlcmxpbmdlbnZlcnZvZXJhYW52cmFh
+Z2NoZWNrdjI+CiAgICAgICAgPGZsZWVybGluZ2VudmVydm9lcnYzYWFudnJhYWc+CiAgICAgICAg
+ICA8d2Vsa3NjaG9vbGphYXI+MjAyNiAtIDIwMjc8L3dlbGtzY2hvb2xqYWFyPgogICAgICAgICAg
+PGluZ2FuZ3NkYXR1bT4xLTktMjAyNjwvaW5nYW5nc2RhdHVtPgogICAgICAgICAgPGJ1cmdlcmJl
+ZHJpamY+QnVyZ2VyPC9idXJnZXJiZWRyaWpmPgogICAgICAgIDwvZmxlZXJsaW5nZW52ZXJ2b2Vy
+djNhYW52cmFhZz4KICAgICAgICA8ZmxlZXJsaW5nZW52ZXJ2b2VydjNnZWdldmVuc2J1cmdlcj4K
+ICAgICAgICAgIDx0ZWxlZm9vbm51bW1lcj4wNjEyMzQ1Njc4PC90ZWxlZm9vbm51bW1lcj4KICAg
+ICAgICAgIDxlbWFpbGFkcmVzPnZvb3JiZWVsZEBlbWFpbC5ubDwvZW1haWxhZHJlcz4KICAgICAg
+ICAgIDx3ZWxrZWliYW5udW1tZXI+TWlqbiBlaWdlbiBJQkFOPC93ZWxrZWliYW5udW1tZXI+CiAg
+ICAgICAgICA8aWJhbj5OTDkxQUJOQTA0MTcxNjQzMDA8L2liYW4+CiAgICAgICAgICA8aWJhbm5h
+YW0+Si4gZGUgVnJpZXM8L2liYW5uYWFtPgogICAgICAgICAgPHJlbGF0aWV0b3RsZWVybGluZz5P
+dWRlcjwvcmVsYXRpZXRvdGxlZXJsaW5nPgogICAgICAgIDwvZmxlZXJsaW5nZW52ZXJ2b2VydjNn
+ZWdldmVuc2J1cmdlcj4KICAgICAgICA8ZmxlZXJsaW5nZW52ZXJ2b2VydjNnZWdldmVuc2xlZXJs
+aW5nPgogICAgICAgICAgPGJzbmxlZXJsaW5nPjExMTIyMjMzMzwvYnNubGVlcmxpbmc+CiAgICAg
+ICAgICA8dm9vcm5hbWVuPlRvYmlhczwvdm9vcm5hbWVuPgogICAgICAgICAgPHR1c3NlbnZvZWdz
+ZWwgLz4KICAgICAgICAgIDxhY2h0ZXJuYWFtPktyYW1lcjwvYWNodGVybmFhbT4KICAgICAgICAg
+IDxnZXNsYWNodD5BbmRlcnM8L2dlc2xhY2h0PgogICAgICAgICAgPGdlYm9vcnRlZGF0dW0+MS0x
+LTIwMTY8L2dlYm9vcnRlZGF0dW0+CiAgICAgICAgICA8cG9zdGNvZGU+ODYwMUFCPC9wb3N0Y29k
+ZT4KICAgICAgICAgIDxudW1tZXI+MTI8L251bW1lcj4KICAgICAgICAgIDxodWlzbGV0dGVyIC8+
+CiAgICAgICAgICA8bnVtbWVydG9ldm9lZ2luZyAvPgogICAgICAgICAgPHN0cmFhdD5LZXJrc3Ry
+YWF0PC9zdHJhYXQ+CiAgICAgICAgICA8d29vbnBsYWF0cz5TbmVlazwvd29vbnBsYWF0cz4KICAg
+ICAgICA8L2ZsZWVybGluZ2VudmVydm9lcnYzZ2VnZXZlbnNsZWVybGluZz4KICAgICAgICA8Zmxl
+ZXJsaW5nZW52ZXJ2b2VydjNlaWdlbmJpamRyYWdlPgogICAgICAgICAgPG5ld3llYXI+CiAgICAg
+ICAgICAgIDxoZXR2ZXJ6YW1lbGlua29tZW4+SmE8L2hldHZlcnphbWVsaW5rb21lbj4KICAgICAg
+ICAgIDwvbmV3eWVhcj4KICAgICAgICAgIDxiZWxhc3RpbmdhYW5naWZ0ZT5iZWxhc3RpbmdhYW5n
+aWZ0ZV8yMDI1LnBkZjwvYmVsYXN0aW5nYWFuZ2lmdGU+CiAgICAgICAgPC9mbGVlcmxpbmdlbnZl
+cnZvZXJ2M2VpZ2VuYmlqZHJhZ2U+CiAgICAgICAgPGZsZWVybGluZ2VudmVydm9lcnYzdmVydm9l
+cj4KICAgICAgICAgIDx0eXBldmVyZ29lZGluZ3ZlcnZvZXI+T3BlbmJhYXIgdmVydm9lciB6ZWxm
+c3RhbmRpZzwvdHlwZXZlcmdvZWRpbmd2ZXJ2b2VyPgogICAgICAgICAgPGJpamxhZ2VuPnZlcnZv
+ZXJzdmVya2xhcmluZ19zY2hvb2wucGRmPC9iaWpsYWdlbj4KICAgICAgICA8L2ZsZWVybGluZ2Vu
+dmVydm9lcnYzdmVydm9lcj4KICAgICAgICA8ZmxlZXJsaW5nZW52ZXJ2b2VydjN0b2VsaWNodGlu
+Zz4KICAgICAgICAgIDxleHRyYXRvZWxpY2h0aW5nPlZvb3JiZWVsZGJlcmljaHQgRCAtIG9wZW5i
+YWFyIHZlcnZvZXIgemVsZnN0YW5kaWcgKGNvbnRyYWN0IHYxLjc6IGhhYWwtL2JyZW5ndGlqZGVu
+IHN0YWFuIGFsbGVlbiBpbiBkZSBQREYpLCByZWxhdGllIHRvdCBsZWVybGluZzogT3VkZXIuPC9l
+eHRyYXRvZWxpY2h0aW5nPgogICAgICAgIDwvZmxlZXJsaW5nZW52ZXJ2b2VydjN0b2VsaWNodGlu
+Zz4KICAgICAgPC9hbnN3ZXJzPgogICAgPC9mb3JtPgogIDwvRUxFTUVOVEVOPgo8L0ZPUk1VTElF
+Uj4K</tem:aanvraagxmldata>
+        </tem:opslaanAanvraagNatuurlijkPersoon>
+    </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            <con:assertion type="SOAP Response" id="fb662441-5a9c-40e5-841b-fba4fe5806ef"/>
+            <con:assertion type="SOAP Fault Assertion" id="c08606e8-ab0c-4880-8871-7f124cb41c9f"/>
+            <con:assertion type="Simple Contains" id="616c7eaa-a6f4-49b4-a033-bb0b1db99b32" name="Zaakidentificatie terug">
+              <con:configuration>
+                <token>opslaanAanvraagNatuurlijkPersoonResult></token>
+                <ignoreCase>false</ignoreCase>
+                <useRegEx>false</useRegEx>
+              </con:configuration>
+            </con:assertion>
+            <con:credentials>
+              <con:authType>No Authorization</con:authType>
+            </con:credentials>
+            <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+            <con:jmsPropertyConfig/>
+            <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IGeneriekeFormulierAfhandeling/opslaanAanvraagNatuurlijkPersoon"/>
+            <con:wsrmConfig version="1.2"/>
+          </con:request>
+        </con:config>
+      </con:testStep>
+      <con:testStep type="request" name="05-opslaanAanvraagNatuurlijkPersoon-E-asymmetrisch" id="5a5dd360-48d7-4168-969c-3fa5bf6463da">
+        <con:settings/>
+        <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+          <con:interface>BasicHttpBinding_IGeneriekeFormulierAfhandeling</con:interface>
+          <con:operation>opslaanAanvraagNatuurlijkPersoon</con:operation>
+          <con:request name="05-opslaanAanvraagNatuurlijkPersoon-E-asymmetrisch" id="f12dc969-a191-4637-916e-b597f6871eed">
+            <con:settings>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+            </con:settings>
+            <con:encoding>UTF-8</con:encoding>
+            <con:endpoint>${#TestCase#Endpoint}services/WebformulierenVerwerker</con:endpoint>
+            <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <tem:opslaanAanvraagNatuurlijkPersoon>
+            <tem:afzenderbsn>900106505</tem:afzenderbsn>
+            <tem:aanvraagtype>leerlingenvervoer</tem:aanvraagtype>
+            <tem:omschrijving>aanvraag leerlingenvervoer</tem:omschrijving>
+            <tem:vertrouwelijkheid>intern</tem:vertrouwelijkheid>
+            <tem:aanvraagpdfname>Aanvraag Leerlingenvervoer.pdf</tem:aanvraagpdfname>
+            <tem:aanvraagpdfdata>JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBv
+Ymo8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PmVuZG9iagozIDAgb2JqPDwvVHlw
+ZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgMjAwIDIwMF0+PmVuZG9iagp0cmFpbGVy
+PDwvUm9vdCAxIDAgUj4+CiUlRU9GCg==</tem:aanvraagpdfdata>
+            <tem:aanvraagxmldata>PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPEZPUk1VTElFUj4KICA8IS0t
+IEdlZ2VuZXJlZXJkIGRvb3IgV2ViZm9ybXVsaWVyZW5WZXJ3ZXJrZXJfUGFzc3Rocm91Z2gueG1s
+LCB2ZXJzaWUgMS4xICgyMiBqdWxpIDIwMjYpIC0gYnJvbi9iZWhlZXI6IGh0dHBzOi8vZ2l0aHVi
+LmNvbS9TdWR3ZXN0LUZyeXNsYW4vV2ViZm9ybXVsaWVyZW5WZXJ3ZXJrZXIgLS0+CiAgPEZPUk1V
+TElFUklEPkFhbnZyYWFnIExlZXJsaW5nZW52ZXJ2b2VyPC9GT1JNVUxJRVJJRD4KICA8REFUVU1W
+RVJaRU5ESU5HPjIwMjYtMTItMTVUMTA6MDA6MDAuMDAwMDAwMCswMTowMDwvREFUVU1WRVJaRU5E
+SU5HPgogIDxFTEVNRU5URU4+CiAgICA8Zm9ybSBzY2VuYXJpb0lEPSJzY0xlZXJsaW5nZW5WZXJ2
+b2VyVjMiIHhtbDpsYW5nPSJubC1ubCI+CiAgICAgIDxhbnN3ZXJzPgogICAgICAgIDxnbG9iYWxz
+PgogICAgICAgICAgPGtlbm1lcmthYW52cmFhZz5TV0Ytdm9vcmJlZWxkLUUtYXN5bW1ldHJpc2No
+PC9rZW5tZXJrYWFudnJhYWc+CiAgICAgICAgICA8c2Nob29samFhcj4yMDI2IC0gMjAyNzwvc2No
+b29samFhcj4KICAgICAgICAgIDxzdHVmPgogICAgICAgICAgICA8aW5wPgogICAgICAgICAgICAg
+IDxic24+OTAwMTA2NTA1PC9ic24+CiAgICAgICAgICAgIDwvaW5wPgogICAgICAgICAgPC9zdHVm
+PgogICAgICAgIDwvZ2xvYmFscz4KICAgICAgICA8ZmxlZXJsaW5nZW52ZXJ2b2VyYWFudnJhYWdj
+aGVja3YyPgogICAgICAgICAgPGxlZXJsaW5ndmVyYmxpamZ0c3dmPkphPC9sZWVybGluZ3ZlcmJs
+aWpmdHN3Zj4KICAgICAgICAgIDxkaWNodHN0YmlqemlqbmRldG9lZ2Fua2VsaWprZXNjaG9vbD5K
+YTwvZGljaHRzdGJpanppam5kZXRvZWdhbmtlbGlqa2VzY2hvb2w+CiAgICAgICAgICA8d2Vsa29u
+ZGVyd2lqc3ZvbGd0bGVlcmxpbmc+UmVndWxpZXIgQmFzaXMgT25kZXJ3aWpzPC93ZWxrb25kZXJ3
+aWpzdm9sZ3RsZWVybGluZz4KICAgICAgICAgIDx3ZWxrZXNjaG9vbGtldXplPlPDumR3ZXN0ZXI8
+L3dlbGtlc2Nob29sa2V1emU+CiAgICAgICAgICA8cmVpc2Fmc3RhbmRtZWVyZGFuNmttPkphPC9y
+ZWlzYWZzdGFuZG1lZXJkYW42a20+CiAgICAgICAgICA8bGVlcmxpbmdrYW56ZWxmc3RhbmRpZ3Jl
+aXplbj5OZWUsIG1hYXIgZGUgbGVlcmxpbmcga2FuIGhldCBsZXJlbjwvbGVlcmxpbmdrYW56ZWxm
+c3RhbmRpZ3JlaXplbj4KICAgICAgICAgIDxob2VnYWF0ZGVsZWVybGluZ25hYXJzY2hvb2w+RGUg
+YXV0b3JpdCBpcyBtaW5zdGVucyBkZSBoZWxmdCBrb3J0ZXIgKGtvcnRzdGUgYWZzdGFuZCB2b2xn
+ZW5zIGRlIEFOV0Igcm91dGVwbGFubmVyIHZhbiBodWlzIG5hYXIgc2Nob29sIGVuIHRlcnVnKTwv
+aG9lZ2FhdGRlbGVlcmxpbmduYWFyc2Nob29sPgogICAgICAgICAgPGxlZXJsaW5nZW52ZXJ2b2Vy
+YWFudnJhZ2VuPkphPC9sZWVybGluZ2VudmVydm9lcmFhbnZyYWdlbj4KICAgICAgICAgIDxzY2hv
+b2xhZHJlcz5LYWF0c2xhbmQ8L3NjaG9vbGFkcmVzPgogICAgICAgICAgPHNjaG9vbGh1aXNucj41
+PC9zY2hvb2xodWlzbnI+CiAgICAgICAgICA8c2Nob29saHVpc2xldHRlcj5iPC9zY2hvb2xodWlz
+bGV0dGVyPgogICAgICAgICAgPHNjaG9vbGh1aXN0b2V2b2VnIC8+CiAgICAgICAgICA8c2Nob29s
+cG9zdGNvZGU+ODYwOENYPC9zY2hvb2xwb3N0Y29kZT4KICAgICAgICAgIDxzY2hvb2xwbGFhdHM+
+U25lZWs8L3NjaG9vbHBsYWF0cz4KICAgICAgICA8L2ZsZWVybGluZ2VudmVydm9lcmFhbnZyYWFn
+Y2hlY2t2Mj4KICAgICAgICA8ZmxlZXJsaW5nZW52ZXJ2b2VydjNhYW52cmFhZz4KICAgICAgICAg
+IDx3ZWxrc2Nob29samFhcj4yMDI2IC0gMjAyNzwvd2Vsa3NjaG9vbGphYXI+CiAgICAgICAgICA8
+aW5nYW5nc2RhdHVtPjEtOS0yMDI2PC9pbmdhbmdzZGF0dW0+CiAgICAgICAgICA8YnVyZ2VyYmVk
+cmlqZj5CdXJnZXI8L2J1cmdlcmJlZHJpamY+CiAgICAgICAgPC9mbGVlcmxpbmdlbnZlcnZvZXJ2
+M2FhbnZyYWFnPgogICAgICAgIDxmbGVlcmxpbmdlbnZlcnZvZXJ2M2dlZ2V2ZW5zYnVyZ2VyPgog
+ICAgICAgICAgPHRlbGVmb29ubnVtbWVyPjA2MTIzNDU2Nzg8L3RlbGVmb29ubnVtbWVyPgogICAg
+ICAgICAgPGVtYWlsYWRyZXM+dm9vcmJlZWxkQGVtYWlsLm5sPC9lbWFpbGFkcmVzPgogICAgICAg
+ICAgPHdlbGtlaWJhbm51bW1lcj5NaWpuIGVpZ2VuIElCQU48L3dlbGtlaWJhbm51bW1lcj4KICAg
+ICAgICAgIDxpYmFuPk5MOTFBQk5BMDQxNzE2NDMwMDwvaWJhbj4KICAgICAgICAgIDxpYmFubmFh
+bT5KLiBkZSBWcmllczwvaWJhbm5hYW0+CiAgICAgICAgICA8cmVsYXRpZXRvdGxlZXJsaW5nPlZv
+b2dkPC9yZWxhdGlldG90bGVlcmxpbmc+CiAgICAgICAgPC9mbGVlcmxpbmdlbnZlcnZvZXJ2M2dl
+Z2V2ZW5zYnVyZ2VyPgogICAgICAgIDxmbGVlcmxpbmdlbnZlcnZvZXJ2M2dlZ2V2ZW5zbGVlcmxp
+bmc+CiAgICAgICAgICA8YnNubGVlcmxpbmc+MTExMjIyMzMzPC9ic25sZWVybGluZz4KICAgICAg
+ICAgIDx2b29ybmFtZW4+QW1pbmE8L3Zvb3JuYW1lbj4KICAgICAgICAgIDx0dXNzZW52b2Vnc2Vs
+IC8+CiAgICAgICAgICA8YWNodGVybmFhbT5FbCBJZHJpc3NpPC9hY2h0ZXJuYWFtPgogICAgICAg
+ICAgPGdlc2xhY2h0Pk1laXNqZTwvZ2VzbGFjaHQ+CiAgICAgICAgICA8Z2Vib29ydGVkYXR1bT4z
+LTQtMjAxNzwvZ2Vib29ydGVkYXR1bT4KICAgICAgICAgIDxwb3N0Y29kZT44NjAxQUI8L3Bvc3Rj
+b2RlPgogICAgICAgICAgPG51bW1lcj4xMjwvbnVtbWVyPgogICAgICAgICAgPGh1aXNsZXR0ZXIg
+Lz4KICAgICAgICAgIDxudW1tZXJ0b2V2b2VnaW5nIC8+CiAgICAgICAgICA8c3RyYWF0Pktlcmtz
+dHJhYXQ8L3N0cmFhdD4KICAgICAgICAgIDx3b29ucGxhYXRzPlNuZWVrPC93b29ucGxhYXRzPgog
+ICAgICAgIDwvZmxlZXJsaW5nZW52ZXJ2b2VydjNnZWdldmVuc2xlZXJsaW5nPgogICAgICAgIDxm
+bGVlcmxpbmdlbnZlcnZvZXJ2M2VpZ2VuYmlqZHJhZ2U+CiAgICAgICAgICA8bmV3eWVhcj4KICAg
+ICAgICAgICAgPGhldHZlcnphbWVsaW5rb21lbj5KYTwvaGV0dmVyemFtZWxpbmtvbWVuPgogICAg
+ICAgICAgPC9uZXd5ZWFyPgogICAgICAgICAgPGJlbGFzdGluZ2FhbmdpZnRlPmJlbGFzdGluZ2Fh
+bmdpZnRlXzIwMjUucGRmPC9iZWxhc3RpbmdhYW5naWZ0ZT4KICAgICAgICA8L2ZsZWVybGluZ2Vu
+dmVydm9lcnYzZWlnZW5iaWpkcmFnZT4KICAgICAgICA8ZmxlZXJsaW5nZW52ZXJ2b2VydjN2ZXJ2
+b2VyPgogICAgICAgICAgPHR5cGV2ZXJnb2VkaW5ndmVydm9lcj5Hcm9lcHN0YXhpIHZlcnZvZXI8
+L3R5cGV2ZXJnb2VkaW5ndmVydm9lcj4KICAgICAgICAgIDxiaWpsYWdlbj52ZXJ2b2Vyc3Zlcmts
+YXJpbmdfc2Nob29sLnBkZjwvYmlqbGFnZW4+CiAgICAgICAgICA8dGF4aT4KICAgICAgICAgICAg
+PG1hYW5kYWdoZWVudGlqZHN0aXA+MDg6MDA8L21hYW5kYWdoZWVudGlqZHN0aXA+CiAgICAgICAg
+ICAgIDxtYWFuZGFndGVydWd0aWpkc3RpcD4xNTowMDwvbWFhbmRhZ3RlcnVndGlqZHN0aXA+CiAg
+ICAgICAgICAgIDxkaW5zZGFnaGVlbnRpamRzdGlwPjA4OjAwPC9kaW5zZGFnaGVlbnRpamRzdGlw
+PgogICAgICAgICAgICA8ZGluc2RhZ3RlcnVndGlqZHN0aXA+MTU6MDA8L2RpbnNkYWd0ZXJ1Z3Rp
+amRzdGlwPgogICAgICAgICAgICA8d29lbnNkYWdoZWVudGlqZHN0aXA+MDg6MDA8L3dvZW5zZGFn
+aGVlbnRpamRzdGlwPgogICAgICAgICAgICA8d29lbnNkYWd0ZXJ1Z3RpamRzdGlwPjEyOjMwPC93
+b2Vuc2RhZ3RlcnVndGlqZHN0aXA+CiAgICAgICAgICAgIDxkb25kZXJkYWdoZWVudGlqZHN0aXAg
+Lz4KICAgICAgICAgICAgPGRvbmRlcmRhZ3RlcnVndGlqZHN0aXA+MTU6MDA8L2RvbmRlcmRhZ3Rl
+cnVndGlqZHN0aXA+CiAgICAgICAgICAgIDx2cmlqZGFnaGVlbnRpamRzdGlwPjA4OjAwPC92cmlq
+ZGFnaGVlbnRpamRzdGlwPgogICAgICAgICAgICA8dnJpamRhZ3RlcnVndGlqZHN0aXAgLz4KICAg
+ICAgICAgIDwvdGF4aT4KICAgICAgICA8L2ZsZWVybGluZ2VudmVydm9lcnYzdmVydm9lcj4KICAg
+ICAgICA8ZmxlZXJsaW5nZW52ZXJ2b2VydjN0b2VsaWNodGluZz4KICAgICAgICAgIDxleHRyYXRv
+ZWxpY2h0aW5nPlZvb3JiZWVsZGJlcmljaHQgRSAtIGdyb2Vwc3RheGkgKGNvbnRyYWN0IHYxLjc6
+IGhhYWwtL2JyZW5ndGlqZGVuIHN0YWFuIGFsbGVlbiBpbiBkZSBQREYpLCByZWxhdGllIHRvdCBs
+ZWVybGluZzogVm9vZ2QuPC9leHRyYXRvZWxpY2h0aW5nPgogICAgICAgIDwvZmxlZXJsaW5nZW52
+ZXJ2b2VydjN0b2VsaWNodGluZz4KICAgICAgPC9hbnN3ZXJzPgogICAgPC9mb3JtPgogIDwvRUxF
+TUVOVEVOPgo8L0ZPUk1VTElFUj4K</tem:aanvraagxmldata>
+        </tem:opslaanAanvraagNatuurlijkPersoon>
+    </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            <con:assertion type="SOAP Response" id="6387412c-d7c2-427c-bf27-a23a0443545a"/>
+            <con:assertion type="SOAP Fault Assertion" id="09b7a0b1-4157-4028-a2e2-6038ac000313"/>
+            <con:assertion type="Simple Contains" id="2cb503f7-a592-48c8-aa6b-2c3eab5f0212" name="Zaakidentificatie terug">
+              <con:configuration>
+                <token>opslaanAanvraagNatuurlijkPersoonResult></token>
+                <ignoreCase>false</ignoreCase>
+                <useRegEx>false</useRegEx>
+              </con:configuration>
+            </con:assertion>
+            <con:credentials>
+              <con:authType>No Authorization</con:authType>
+            </con:credentials>
+            <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+            <con:jmsPropertyConfig/>
+            <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://tempuri.org/IGeneriekeFormulierAfhandeling/opslaanAanvraagNatuurlijkPersoon"/>
+            <con:wsrmConfig version="1.2"/>
+          </con:request>
+        </con:config>
+      </con:testStep>
+      <con:properties>
+        <con:property>
+          <con:name>Endpoint</con:name>
+          <con:value>http://localhost:8080/</con:value>
+        </con:property>
+      </con:properties>
+    </con:testCase>
     <con:testCase id="dc3bae2a-819c-43cb-a3e2-316706e9ef0a" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="WebformulierenVerwerker Corsa TestCase" searchProperties="true"><con:settings/><con:testStep type="request" id="64c66e38-4aa7-4a48-9fe9-1610d0cd55ed" name="00a - Version"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>BasicHttpBinding_IGeneriekeFormulierAfhandeling</con:interface><con:operation>Version</con:operation><con:request name="00a - Version" outgoingWss="" incomingWss="" timeout="" sslKeystore="" useWsAddressing="false" useWsReliableMessaging="false" wssPasswordType="" id="384f9866-cc20-4465-ab9e-46aad80b69f5"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>${#Project#WebformulierenverwerkerEndpoint}services/WebformulierenVerwerker</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">\r
    <soapenv:Header/>\r
    <soapenv:Body>\r

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FORMULIER>
+  <!-- Gegenereerd door WebformulierenVerwerker_Passthrough.xml, versie 1.1 (22 juli 2026) - bron/beheer: https://github.com/Sudwest-Fryslan/WebformulierenVerwerker -->
+  <FORMULIERID>Aanvraag Leerlingenvervoer</FORMULIERID>
+  <DATUMVERZENDING>2026-12-15T10:00:00.0000000+01:00</DATUMVERZENDING>
+  <ELEMENTEN>
+    <form scenarioID="scLeerlingenVervoerV3" xml:lang="nl-nl">
+      <answers>
+        <globals>
+          <kenmerkaanvraag>SWF-voorbeeld-E-asymmetrisch</kenmerkaanvraag>
+          <schooljaar>2026 - 2027</schooljaar>
+          <stuf>
+            <inp>
+              <bsn>900106505</bsn>
+            </inp>
+          </stuf>
+        </globals>
+        <fleerlingenvervoeraanvraagcheckv2>
+          <leerlingverblijftswf>Ja</leerlingverblijftswf>
+          <dichtstbijzijndetoegankelijkeschool>Ja</dichtstbijzijndetoegankelijkeschool>
+          <welkonderwijsvolgtleerling>Regulier Basis Onderwijs</welkonderwijsvolgtleerling>
+          <welkeschoolkeuze>Súdwester</welkeschoolkeuze>
+          <reisafstandmeerdan6km>Ja</reisafstandmeerdan6km>
+          <leerlingkanzelfstandigreizen>Nee, maar de leerling kan het leren</leerlingkanzelfstandigreizen>
+          <hoegaatdeleerlingnaarschool>De autorit is minstens de helft korter (kortste afstand volgens de ANWB routeplanner van huis naar school en terug)</hoegaatdeleerlingnaarschool>
+          <leerlingenvervoeraanvragen>Ja</leerlingenvervoeraanvragen>
+          <schooladres>Kaatsland</schooladres>
+          <schoolhuisnr>5</schoolhuisnr>
+          <schoolhuisletter>b</schoolhuisletter>
+          <schoolhuistoevoeg />
+          <schoolpostcode>8608CX</schoolpostcode>
+          <schoolplaats>Sneek</schoolplaats>
+        </fleerlingenvervoeraanvraagcheckv2>
+        <fleerlingenvervoerv3aanvraag>
+          <welkschooljaar>2026 - 2027</welkschooljaar>
+          <ingangsdatum>1-9-2026</ingangsdatum>
+          <burgerbedrijf>Burger</burgerbedrijf>
+        </fleerlingenvervoerv3aanvraag>
+        <fleerlingenvervoerv3gegevensburger>
+          <telefoonnummer>0612345678</telefoonnummer>
+          <emailadres>voorbeeld@email.nl</emailadres>
+          <welkeibannummer>Mijn eigen IBAN</welkeibannummer>
+          <iban>NL91ABNA0417164300</iban>
+          <ibannaam>J. de Vries</ibannaam>
+          <relatietotleerling>Voogd</relatietotleerling>
+        </fleerlingenvervoerv3gegevensburger>
+        <fleerlingenvervoerv3gegevensleerling>
+          <bsnleerling>111222333</bsnleerling>
+          <voornamen>Amina</voornamen>
+          <tussenvoegsel />
+          <achternaam>El Idrissi</achternaam>
+          <geslacht>Meisje</geslacht>
+          <geboortedatum>3-4-2017</geboortedatum>
+          <postcode>8601AB</postcode>
+          <nummer>12</nummer>
+          <huisletter />
+          <nummertoevoeging />
+          <straat>Kerkstraat</straat>
+          <woonplaats>Sneek</woonplaats>
+        </fleerlingenvervoerv3gegevensleerling>
+        <fleerlingenvervoerv3eigenbijdrage>
+          <newyear>
+            <hetverzamelinkomen>Ja</hetverzamelinkomen>
+          </newyear>
+          <belastingaangifte>belastingaangifte_2025.pdf</belastingaangifte>
+        </fleerlingenvervoerv3eigenbijdrage>
+        <fleerlingenvervoerv3vervoer>
+          <typevergoedingvervoer>Groepstaxi vervoer</typevergoedingvervoer>
+          <bijlagen>vervoersverklaring_school.pdf</bijlagen>
+          <taxi>
+            <maandagheentijdstip>08:00</maandagheentijdstip>
+            <maandagterugtijdstip>15:00</maandagterugtijdstip>
+            <dinsdagheentijdstip>08:00</dinsdagheentijdstip>
+            <dinsdagterugtijdstip>15:00</dinsdagterugtijdstip>
+            <woensdagheentijdstip>08:00</woensdagheentijdstip>
+            <woensdagterugtijdstip>12:30</woensdagterugtijdstip>
+            <donderdagheentijdstip />
+            <donderdagterugtijdstip>15:00</donderdagterugtijdstip>
+            <vrijdagheentijdstip>08:00</vrijdagheentijdstip>
+            <vrijdagterugtijdstip />
+          </taxi>
+        </fleerlingenvervoerv3vervoer>
+        <fleerlingenvervoerv3toelichting>
+          <extratoelichting>Voorbeeldbericht E - groepstaxi (contract v1.7: haal-/brengtijden staan alleen in de PDF), relatie tot leerling: Voogd.</extratoelichting>
+        </fleerlingenvervoerv3toelichting>
+      </answers>
+    </form>
+  </ELEMENTEN>
+</FORMULIER>

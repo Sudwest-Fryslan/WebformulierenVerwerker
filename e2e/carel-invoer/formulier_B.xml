@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FORMULIER>
+  <!-- Gegenereerd door WebformulierenVerwerker_Passthrough.xml, versie 1.1 (22 juli 2026) - bron/beheer: https://github.com/Sudwest-Fryslan/WebformulierenVerwerker -->
+  <FORMULIERID>Aanvraag Leerlingenvervoer</FORMULIERID>
+  <DATUMVERZENDING>2026-12-15T10:00:00.0000000+01:00</DATUMVERZENDING>
+  <ELEMENTEN>
+    <form scenarioID="scLeerlingenVervoerV3" xml:lang="nl-nl">
+      <answers>
+        <globals>
+          <kenmerkaanvraag>SWF-voorbeeld-B-so-eigen-adres</kenmerkaanvraag>
+          <schooljaar>2026 - 2027</schooljaar>
+          <stuf>
+            <inp>
+              <bsn>900106505</bsn>
+            </inp>
+          </stuf>
+        </globals>
+        <fleerlingenvervoeraanvraagcheckv2>
+          <leerlingverblijftswf>Ja</leerlingverblijftswf>
+          <dichtstbijzijndetoegankelijkeschool>Ja</dichtstbijzijndetoegankelijkeschool>
+          <welkonderwijsvolgtleerling>Speciaal Onderwijs (SO)</welkonderwijsvolgtleerling>
+          <welkeschoolkeuze>Guyot</welkeschoolkeuze>
+          <reisafstandmeerdan6km>Ja</reisafstandmeerdan6km>
+          <leerlingkanzelfstandigreizen>Nee, jonger dan 10 jaar</leerlingkanzelfstandigreizen>
+          <hoegaatdeleerlingnaarschool>Begeleiden de ouders de leerling met het openbaar vervoer naar school?</hoegaatdeleerlingnaarschool>
+          <leerlingenvervoeraanvragen>Ja</leerlingenvervoeraanvragen>
+          <schooladres>Havenstraat</schooladres>
+          <schoolhuisnr>1</schoolhuisnr>
+          <schoolhuisletter />
+          <schoolhuistoevoeg>?</schoolhuistoevoeg>
+          <schoolpostcode>8443CC</schoolpostcode>
+          <schoolplaats>Heerenveen</schoolplaats>
+        </fleerlingenvervoeraanvraagcheckv2>
+        <fleerlingenvervoerv3aanvraag>
+          <welkschooljaar>2026 - 2027</welkschooljaar>
+          <ingangsdatum>1-9-2026</ingangsdatum>
+          <burgerbedrijf>Burger</burgerbedrijf>
+        </fleerlingenvervoerv3aanvraag>
+        <fleerlingenvervoerv3gegevensburger>
+          <telefoonnummer>0612345678</telefoonnummer>
+          <emailadres>voorbeeld@email.nl</emailadres>
+          <welkeibannummer>De IBAN van mijn partner</welkeibannummer>
+          <iban>NL20INGB0001234567</iban>
+          <ibannaam>M. Jansen</ibannaam>
+          <relatietotleerling>Verzorger</relatietotleerling>
+        </fleerlingenvervoerv3gegevensburger>
+        <fleerlingenvervoerv3gegevensleerling>
+          <bsnleerling>111222333</bsnleerling>
+          <voornamen>Bram</voornamen>
+          <tussenvoegsel />
+          <achternaam>Visser</achternaam>
+          <geslacht>Jongen</geslacht>
+          <geboortedatum>5-6-2018</geboortedatum>
+          <postcode>8441AB</postcode>
+          <nummer>22</nummer>
+          <huisletter />
+          <nummertoevoeging />
+          <straat>Schoterlandseweg</straat>
+          <woonplaats>Heerenveen</woonplaats>
+        </fleerlingenvervoerv3gegevensleerling>
+        <fleerlingenvervoerv3eigenbijdrage>
+          <newyear>
+            <hetverzamelinkomen>Ja</hetverzamelinkomen>
+          </newyear>
+          <belastingaangifte>belastingaangifte_2025.pdf</belastingaangifte>
+        </fleerlingenvervoerv3eigenbijdrage>
+        <fleerlingenvervoerv3vervoer>
+          <typevergoedingvervoer>Openbaar vervoer zelfstandig</typevergoedingvervoer>
+          <bijlagen>vervoersverklaring_school.pdf</bijlagen>
+        </fleerlingenvervoerv3vervoer>
+        <fleerlingenvervoerv3toelichting>
+          <extratoelichting>Voorbeeldbericht B - SO-onderwijs, leerling heeft een eigen adres (anders dan de aanvrager), relatie tot leerling: Verzorger.</extratoelichting>
+        </fleerlingenvervoerv3toelichting>
+      </answers>
+    </form>
+  </ELEMENTEN>
+</FORMULIER>
