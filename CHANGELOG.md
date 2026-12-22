@@ -1,5 +1,19 @@
 [![conventional commits](https://img.shields.io/badge/conventional%20commits-1.0.0-yellow.svg)](https://conventionalcommits.org) [![semantic versioning](https://img.shields.io/badge/semantic%20versioning-2.0.0-green.svg)](https://semver.org)
 
+## [6.23.3](https://github.com/Sudwest-Fryslan/WebformulierenVerwerker/compare/v6.23.2...v6.23.3) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* CAReL-mapping volgens geldend contract v1.7 ([d2a7804](https://github.com/Sudwest-Fryslan/WebformulierenVerwerker/commit/d2a78049ff93e1a2f5798dd4bf70fdb0ac32f72f)), closes [#135](https://github.com/Sudwest-Fryslan/WebformulierenVerwerker/issues/135) [#142](https://github.com/Sudwest-Fryslan/WebformulierenVerwerker/issues/142)
+
+### 📝 Documentation
+
+* stap C CAReL in scopedocument en lokale test in werkwijze ([b15be78](https://github.com/Sudwest-Fryslan/WebformulierenVerwerker/commit/b15be7884553e925a1d877d6e37f27017122c316)), closes [#142](https://github.com/Sudwest-Fryslan/WebformulierenVerwerker/issues/142)
+
+### ✅ Tests
+
+* formulierberichten A-E door de integratie voor CAReL ([bfcead6](https://github.com/Sudwest-Fryslan/WebformulierenVerwerker/commit/bfcead613d79bdf9de28b6a13e41dc4c85a23f72)), closes [#142](https://github.com/Sudwest-Fryslan/WebformulierenVerwerker/issues/142)
+
 ## [6.23.0](https://github.com/Sudwest-Fryslan/WebformulierenVerwerker/compare/v6.22.2...v6.23.0) (2026-10-06)
 
 ### 🍕 Features
